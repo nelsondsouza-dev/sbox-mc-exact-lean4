@@ -1,0 +1,44 @@
+=== LEAN VERSION ===
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+=== CHECK BDM_QInv_AD2_Records.lean ===
+=== AXIOMS BDM_QInv_AD2_Records.lean ===
+'q2258_inv_acyclic' does not depend on any axioms
+'q2258_inv_and_count' depends on axioms: [propext, Classical.choice]
+'q2258_inv_not_count' depends on axioms: [propext, Classical.choice]
+'q2258_inv_total' does not depend on any axioms
+'q2258_inv_and_depth' does not depend on any axioms
+'q2258_inv_correct' depends on axioms: [propext, Classical.choice]
+'q2258_inv_bijective' does not depend on any axioms
+'q2261_inv_acyclic' does not depend on any axioms
+'q2261_inv_and_count' depends on axioms: [propext, Classical.choice]
+'q2261_inv_not_count' depends on axioms: [propext, Classical.choice]
+'q2261_inv_total' does not depend on any axioms
+'q2261_inv_and_depth' does not depend on any axioms
+'q2261_inv_correct' depends on axioms: [propext, Classical.choice]
+'q2261_inv_bijective' does not depend on any axioms
+'q2257_inv_acyclic' does not depend on any axioms
+'q2257_inv_and_count' depends on axioms: [propext, Classical.choice]
+'q2257_inv_not_count' depends on axioms: [propext, Classical.choice]
+'q2257_inv_total' does not depend on any axioms
+'q2257_inv_and_depth' does not depend on any axioms
+'q2257_inv_correct' depends on axioms: [propext, Classical.choice]
+'q2257_inv_bijective' does not depend on any axioms
+OK_BDM_QInv_AD2_Records.lean
+=== CHECK Dillon43_Fides47_10_AD3.lean ===
+=== AXIOMS Dillon43_Fides47_10_AD3.lean ===
+'dillon10_ad3_acyclic' does not depend on any axioms
+'dillon10_ad3_and_count' depends on axioms: [propext, Classical.choice]
+'dillon10_ad3_not_count' depends on axioms: [propext, Classical.choice]
+'dillon10_ad3_total' does not depend on any axioms
+'dillon10_ad3_and_depth' does not depend on any axioms
+'dillon10_ad3_correct' depends on axioms: [propext, Classical.choice]
+'dillon10_bijective' does not depend on any axioms
+'dillon10_apn' depends on axioms: [propext, Classical.choice]
+'fides10_ad3_acyclic' does not depend on any axioms
+'fides10_ad3_and_count' depends on axioms: [propext, Classical.choice]
+'fides10_ad3_not_count' depends on axioms: [propext, Classical.choice]
+'fides10_ad3_total' does not depend on any axioms
+'fides10_ad3_and_depth' does not depend on any axioms
+'fides10_ad3_correct' depends on axioms: [propext, Classical.choice]
+OK_Dillon43_Fides47_10_AD3.lean
+LEAN4_BATCH2_EXACT_OK

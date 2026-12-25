@@ -1,0 +1,26 @@
+=== LEAN VERSION ===
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+=== CHECK Speedy17_X11_X15_Records.lean ===
+=== AXIOMS Speedy17_X11_X15_Records.lean ===
+'speedy6_acyclic' does not depend on any axioms
+'speedy6_and_count' depends on axioms: [propext, Classical.choice]
+'speedy6_not_count' depends on axioms: [propext, Classical.choice]
+'speedy6_total' does not depend on any axioms
+'speedy6_and_depth' does not depend on any axioms
+'speedy6_correct' depends on axioms: [propext, Classical.choice]
+'speedy6_bijective' does not depend on any axioms
+'x11_acyclic' does not depend on any axioms
+'x11_and_count' depends on axioms: [propext, Classical.choice]
+'x11_not_count' depends on axioms: [propext, Classical.choice]
+'x11_total' does not depend on any axioms
+'x11_and_depth' does not depend on any axioms
+'x11_correct' depends on axioms: [propext, Classical.choice]
+'x11_bijective' does not depend on any axioms
+'x15_acyclic' does not depend on any axioms
+'x15_and_count' depends on axioms: [propext, Classical.choice]
+'x15_not_count' depends on axioms: [propext, Classical.choice]
+'x15_total' does not depend on any axioms
+'x15_and_depth' does not depend on any axioms
+'x15_correct' depends on axioms: [propext, Classical.choice]
+OK_Speedy17_X11_X15_Records.lean
+LEAN4_BATCH3_EXACT_OK

@@ -1,0 +1,13 @@
+=== LEAN VERSION ===
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+=== CHECK Q2256_12_AD2.lean ===
+=== AXIOMS Q2256_12_AD2.lean ===
+'q2256_inv_acyclic' does not depend on any axioms
+'q2256_inv_and_count' depends on axioms: [propext, Classical.choice]
+'q2256_inv_not_count' depends on axioms: [propext, Classical.choice]
+'q2256_inv_total' does not depend on any axioms
+'q2256_inv_and_depth' does not depend on any axioms
+'q2256_inv_correct' depends on axioms: [propext, Classical.choice]
+'q2256_inv_bijective' does not depend on any axioms
+OK_Q2256_12_AD2.lean
+LEAN4_Q2256_EXACT_OK

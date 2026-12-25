@@ -1,0 +1,705 @@
+{
+  "distinct_functions": 19,
+  "affine_classes": 14,
+  "progression_circuits": 4,
+  "lean4_summary": {
+    "transcripts": 9,
+    "total_entries": 165,
+    "unique_names": 151,
+    "files": [
+      {
+        "file": "lean4_batch2_cert_transcript.txt",
+        "sha256": "f342c4a6cf859bbe523586002a017320edf13bfeac0f405bc1aa4cbf2952a212",
+        "theorems": 35
+      },
+      {
+        "file": "lean4_batch3_cert_transcript.txt",
+        "sha256": "de2d264bb610e4306ec3406dff2e002758e5ef61857d729f5e407fafbd212290",
+        "theorems": 20
+      },
+      {
+        "file": "lean4_batch4b_cert_transcript.txt",
+        "sha256": "9f92ec4d0126b58ceedf045fc52dbda88b28bd4f8306e59ee5188ba00218cb15",
+        "theorems": 14
+      },
+      {
+        "file": "lean4_batch5_cert_transcript.txt",
+        "sha256": "367f56d4fae94f4c36cc15c7d90d1f00c64ef312089df8a612a8c6a29cdf8898",
+        "theorems": 21
+      },
+      {
+        "file": "lean4_batch6_cert_transcript.txt",
+        "sha256": "d4ce6224c90b8e39d94081bdde207fd801a1ea6a88083eb8d30c620c1a1e1429",
+        "theorems": 27
+      },
+      {
+        "file": "lean4_cert_transcript.txt",
+        "sha256": "e3213e2e9eb9e0d53e0cb3f45516c784cb94d07040b04fd9a24b1670b538f15f",
+        "theorems": 14
+      },
+      {
+        "file": "lean4_gf64_cert_transcript.txt",
+        "sha256": "4dbbddcde3ad1d50558c2894e8cabed61cbdf0a61c2819ca6d4d512047b18cf0",
+        "theorems": 20
+      },
+      {
+        "file": "lean4_q2256_cert_transcript.txt",
+        "sha256": "270c8a134d7b4c3e58240e468c3b95951ed1abb3570e600c7b7da1b9d047cce3",
+        "theorems": 7
+      },
+      {
+        "file": "lean4_sbdm18_cert_transcript.txt",
+        "sha256": "f13058cbeea1f7544f583ca9a9cd3c52ca3d6201820d7b9cf01a221cf14cf4b9",
+        "theorems": 7
+      }
+    ]
+  },
+  "champions": [
+    {
+      "slug": "dillon",
+      "display_tex": "Dillon-2010",
+      "class_id": "C1",
+      "json": "circuits/dillon_2010_6bit_10and_ad3_43g_slp.json",
+      "lean": "lean4/Dillon43_Fides47_10_AD3.lean",
+      "stats": {
+        "and": 10,
+        "xor": 33,
+        "xnor": 0,
+        "not": 0,
+        "total": 43,
+        "and_depth": 3,
+        "logic_depth": 15
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 2,
+        "linearity": 16,
+        "degree": 4
+      },
+      "baseline_tex": "11 / 44 (AD=3)",
+      "source_tex": "Be\\v{s}evi\\'c; SLICE$^\\dagger$"
+    },
+    {
+      "slug": "fides",
+      "display_tex": "FIDES-96",
+      "class_id": "C1",
+      "json": "circuits/fides_ches2013_6bit_10and_ad3_slp.json",
+      "lean": "lean4/Dillon43_Fides47_10_AD3.lean",
+      "stats": {
+        "and": 10,
+        "xor": 36,
+        "xnor": 1,
+        "not": 0,
+        "total": 47,
+        "and_depth": 3,
+        "logic_depth": 18
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 2,
+        "linearity": 16,
+        "degree": 4
+      },
+      "baseline_tex": "11 / 45 (AD=3)",
+      "source_tex": "Be\\v{s}evi\\'c / BeatArXiv$^\\dagger$"
+    },
+    {
+      "slug": "x31",
+      "display_tex": "$\\mathrm{GF}(2^6)\\;X^{31}$",
+      "class_id": "C2",
+      "json": "circuits/gf64_x31_19and_ad3_slp.json",
+      "lean": "lean4/GF64_X31_SC2000_19_AD3.lean",
+      "stats": {
+        "and": 19,
+        "xor": 82,
+        "xnor": 0,
+        "not": 0,
+        "total": 101,
+        "and_depth": 3,
+        "logic_depth": 23
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 5
+      },
+      "baseline_tex": "21 (AD=3)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "x62",
+      "display_tex": "$\\mathrm{GF}(2^6)\\;X^{62}$",
+      "class_id": "C2",
+      "json": "circuits/gf64_inv_x62_19and_ad3_slp.json",
+      "lean": "lean4/GF64_X31_SC2000_19_AD3.lean",
+      "stats": {
+        "and": 19,
+        "xor": 81,
+        "xnor": 0,
+        "not": 0,
+        "total": 100,
+        "and_depth": 3,
+        "logic_depth": 23
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 5
+      },
+      "baseline_tex": "21 (AD=3)",
+      "source_tex": "Class C2"
+    },
+    {
+      "slug": "sc2000",
+      "display_tex": "SC2000-6",
+      "class_id": "C2",
+      "json": "circuits/sc2000_6bit_19and_ad3_slp.json",
+      "lean": "lean4/GF64_X31_SC2000_19_AD3.lean",
+      "stats": {
+        "and": 19,
+        "xor": 79,
+        "xnor": 5,
+        "not": 0,
+        "total": 103,
+        "and_depth": 3,
+        "logic_depth": 22
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 5
+      },
+      "baseline_tex": "19 (AD=7); 28 (AD=3)",
+      "source_tex": "FWZ+24; BDM T5"
+    },
+    {
+      "slug": "speedy_off",
+      "display_tex": "SPEEDY-6 (off., $L{=}24$)",
+      "class_id": "C3",
+      "json": "circuits/speedy6_official_15and_ad3_slp.json",
+      "lean": "lean4/Batch6_Speedy15_SBDM17_Q2259_X21.lean",
+      "stats": {
+        "and": 15,
+        "xor": 61,
+        "xnor": 1,
+        "not": 0,
+        "total": 77,
+        "and_depth": 3,
+        "logic_depth": 15
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 8,
+        "linearity": 24,
+        "degree": 5
+      },
+      "baseline_tex": "20 (erratum$^\\ddagger$)",
+      "source_tex": "SPEEDY.c vs.\\ T5"
+    },
+    {
+      "slug": "speedy_bdm",
+      "display_tex": "SPEEDY$_{\\mathrm{BDM}}$ ($L{=}28$)",
+      "class_id": "C4",
+      "json": "circuits/speedy_bdm_17and_ad3_slp.json",
+      "lean": "lean4/Batch6_Speedy15_SBDM17_Q2259_X21.lean",
+      "stats": {
+        "and": 17,
+        "xor": 63,
+        "xnor": 1,
+        "not": 0,
+        "total": 81,
+        "and_depth": 3,
+        "logic_depth": 13
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 8,
+        "linearity": 28,
+        "degree": 5
+      },
+      "baseline_tex": "20 (AD=3)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "q2256",
+      "display_tex": "$Q_{2256}^{-1}$",
+      "class_id": "C5",
+      "json": "circuits/q2256_inv_12and_ad2_slp.json",
+      "lean": "lean4/Q2256_12_AD2.lean",
+      "stats": {
+        "and": 12,
+        "xor": 51,
+        "xnor": 0,
+        "not": 0,
+        "total": 63,
+        "and_depth": 2,
+        "logic_depth": 14
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 3
+      },
+      "baseline_tex": "13 / 68 (AD=2)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "q2257",
+      "display_tex": "$Q_{2257}^{-1}$",
+      "class_id": "C6",
+      "json": "circuits/q2257_inv_12and_ad2_slp.json",
+      "lean": "lean4/BDM_QInv_AD2_Records.lean",
+      "stats": {
+        "and": 12,
+        "xor": 47,
+        "xnor": 0,
+        "not": 0,
+        "total": 59,
+        "and_depth": 2,
+        "logic_depth": 16
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 3
+      },
+      "baseline_tex": "13 / 59 (AD=2)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "q2258",
+      "display_tex": "$Q_{2258}^{-1}$",
+      "class_id": "C7",
+      "json": "circuits/q2258_inv_10and_ad2_slp.json",
+      "lean": "lean4/BDM_QInv_AD2_Records.lean",
+      "stats": {
+        "and": 10,
+        "xor": 37,
+        "xnor": 0,
+        "not": 0,
+        "total": 47,
+        "and_depth": 2,
+        "logic_depth": 12
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 3
+      },
+      "baseline_tex": "11 / 53 (AD=2)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "q2259",
+      "display_tex": "$Q_{2259}^{-1}$",
+      "class_id": "C8",
+      "json": "circuits/q2259_inv_12and_ad2_slp.json",
+      "lean": "lean4/Batch6_Speedy15_SBDM17_Q2259_X21.lean",
+      "stats": {
+        "and": 12,
+        "xor": 49,
+        "xnor": 0,
+        "not": 0,
+        "total": 61,
+        "and_depth": 2,
+        "logic_depth": 15
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 3
+      },
+      "baseline_tex": "13 / 64 (AD=2)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "q2261",
+      "display_tex": "$Q_{2261}^{-1}$",
+      "class_id": "C9",
+      "json": "circuits/q2261_inv_10and_ad2_slp.json",
+      "lean": "lean4/BDM_QInv_AD2_Records.lean",
+      "stats": {
+        "and": 10,
+        "xor": 38,
+        "xnor": 0,
+        "not": 0,
+        "total": 48,
+        "and_depth": 2,
+        "logic_depth": 12
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 3
+      },
+      "baseline_tex": "11 / 58 (AD=2)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "q2262",
+      "display_tex": "$Q_{2262}^{-1}$",
+      "class_id": "C10",
+      "json": "circuits/q2262_inv_12and_ad2_slp.json",
+      "lean": "lean4/Wave2C_Speedy16_Q2262_12_Records.lean",
+      "stats": {
+        "and": 12,
+        "xor": 44,
+        "xnor": 0,
+        "not": 0,
+        "total": 56,
+        "and_depth": 2,
+        "logic_depth": 10
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 3
+      },
+      "baseline_tex": "13 / 70 (AD=2)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "q2263",
+      "display_tex": "$Q_{2263}^{-1}$",
+      "class_id": "C11",
+      "json": "circuits/q2263_inv_15and_ad2_slp.json",
+      "lean": "lean4/Batch5_Q2263_X13_X19_15_AD2.lean",
+      "stats": {
+        "and": 15,
+        "xor": 63,
+        "xnor": 0,
+        "not": 0,
+        "total": 78,
+        "and_depth": 2,
+        "logic_depth": 16
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 3
+      },
+      "baseline_tex": "16 / 87 (AD=2)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "x13",
+      "display_tex": "$\\mathrm{GF}(2^6)\\;X^{13}$",
+      "class_id": "C11",
+      "json": "circuits/x13_6_15and_ad2_slp.json",
+      "lean": "lean4/Batch5_Q2263_X13_X19_15_AD2.lean",
+      "stats": {
+        "and": 15,
+        "xor": 65,
+        "xnor": 0,
+        "not": 0,
+        "total": 80,
+        "and_depth": 2,
+        "logic_depth": 19
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 3
+      },
+      "baseline_tex": "16 (AD=2)",
+      "source_tex": "Repo L204"
+    },
+    {
+      "slug": "x19",
+      "display_tex": "$\\mathrm{GF}(2^6)\\;X^{19}$",
+      "class_id": "C11",
+      "json": "circuits/x19_6_15and_ad2_slp.json",
+      "lean": "lean4/Batch5_Q2263_X13_X19_15_AD2.lean",
+      "stats": {
+        "and": 15,
+        "xor": 65,
+        "xnor": 0,
+        "not": 0,
+        "total": 80,
+        "and_depth": 2,
+        "logic_depth": 17
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 4,
+        "linearity": 16,
+        "degree": 3
+      },
+      "baseline_tex": "18 (AD=2)",
+      "source_tex": "Repo L208"
+    },
+    {
+      "slug": "x15",
+      "display_tex": "$\\mathrm{GF}(2^6)\\;X^{15}$",
+      "class_id": "C12",
+      "json": "circuits/x15_6_15and_ad2_slp.json",
+      "lean": "lean4/Speedy17_X11_X15_Records.lean",
+      "stats": {
+        "and": 15,
+        "xor": 64,
+        "xnor": 0,
+        "not": 0,
+        "total": 79,
+        "and_depth": 2,
+        "logic_depth": 18
+      },
+      "invariants": {
+        "bijective": false,
+        "ddt": 8,
+        "linearity": 16,
+        "degree": 4
+      },
+      "baseline_tex": "18 / 104 (AD=2)",
+      "source_tex": "TCHES 2026(2) T5"
+    },
+    {
+      "slug": "x11",
+      "display_tex": "$\\mathrm{GF}(2^6)\\;X^{11}$",
+      "class_id": "C13",
+      "json": "circuits/x11_6_14and_ad2_slp.json",
+      "lean": "lean4/Speedy17_X11_X15_Records.lean",
+      "stats": {
+        "and": 14,
+        "xor": 63,
+        "xnor": 0,
+        "not": 0,
+        "total": 77,
+        "and_depth": 2,
+        "logic_depth": 24
+      },
+      "invariants": {
+        "bijective": true,
+        "ddt": 10,
+        "linearity": 24,
+        "degree": 3
+      },
+      "baseline_tex": "16 (AD=2)",
+      "source_tex": "Repo L200"
+    },
+    {
+      "slug": "x21",
+      "display_tex": "$\\mathrm{GF}(2^6)\\;X^{21}$",
+      "class_id": "C14",
+      "json": "circuits/x21_6_7and_ad2_slp.json",
+      "lean": "lean4/Batch6_Speedy15_SBDM17_Q2259_X21.lean",
+      "stats": {
+        "and": 7,
+        "xor": 30,
+        "xnor": 0,
+        "not": 0,
+        "total": 37,
+        "and_depth": 2,
+        "logic_depth": 14
+      },
+      "invariants": {
+        "bijective": false,
+        "ddt": 20,
+        "linearity": 64,
+        "degree": 3
+      },
+      "baseline_tex": "10 (AD=2)",
+      "source_tex": "Repo L212"
+    }
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 3342,
+      "sha256": "37f7a1fcf96e680b5def0b30a5b87b5f6a656699ace3a46fc1390cb4e132a3d0"
+    },
+    "circuits/dillon_2010_6bit_10and_ad3_43g_slp.json": {
+      "bytes": 2719,
+      "sha256": "9d153c8de3847c1d6303c50bcf479dffc7d6879aa113ce25c6e9b261908b5879"
+    },
+    "circuits/fides_ches2013_6bit_10and_ad3_slp.json": {
+      "bytes": 2385,
+      "sha256": "a87ea3f8d0e1c30b9776cf6c19b5ba793ef8914b1a4a2aab0fd239e815abe3a8"
+    },
+    "circuits/gf64_inv_x62_19and_ad3_slp.json": {
+      "bytes": 5267,
+      "sha256": "dea96775e068f4fd752b1e7dda09f95a368ea147cedb711f382639c128e1749e"
+    },
+    "circuits/gf64_x31_19and_ad3_slp.json": {
+      "bytes": 5308,
+      "sha256": "0e722ee13c58595058de4070b2d4a2f919c1b69e94b3f83ce5679fdb71bd1899"
+    },
+    "circuits/progression/dillon_2010_6bit_10and_ad3_slp.json": {
+      "bytes": 2245,
+      "sha256": "68d2b292437f7e45b2cc8e582142b5d52078a1a0e369deb178f7041ac3ff41c4"
+    },
+    "circuits/progression/speedy6_official_16and_ad3_slp.json": {
+      "bytes": 4094,
+      "sha256": "b759f458394886415ba40fd338770d291a9042eb9f6944f4200b8f2408f8103d"
+    },
+    "circuits/progression/speedy6_official_17and_ad3_slp.json": {
+      "bytes": 4633,
+      "sha256": "c8fd198943d20eb0f643f4ed1ac701f1c602e5bde06c57e39023bfa5a4b20516"
+    },
+    "circuits/progression/speedy_bdm_18and_ad3_slp.json": {
+      "bytes": 4635,
+      "sha256": "997d83670b99d46c73c51dbca82592decbdd18834a65d321780a9a6a159f8d7a"
+    },
+    "circuits/q2256_inv_12and_ad2_slp.json": {
+      "bytes": 3600,
+      "sha256": "6617ed258e2a0e41ee4d7d5f5adbec02250a8a95c1ede62fb33ff734caefb80a"
+    },
+    "circuits/q2257_inv_12and_ad2_slp.json": {
+      "bytes": 1607,
+      "sha256": "47715dcc4a0f67c3c4e217ee891c1cc6cb78d390f0ffde5ee73b1b7457b49e24"
+    },
+    "circuits/q2258_inv_10and_ad2_slp.json": {
+      "bytes": 1359,
+      "sha256": "a392cc1ae35a145c91da46938b72a3cee47a3cdce68ec1ebfff73eb1390ebb8b"
+    },
+    "circuits/q2259_inv_12and_ad2_slp.json": {
+      "bytes": 3512,
+      "sha256": "75049ed0320095e9a313e03b1fcdf6e7e11823f5b42eb931348ff8134b67817c"
+    },
+    "circuits/q2261_inv_10and_ad2_slp.json": {
+      "bytes": 1374,
+      "sha256": "e07998e4a07ceac2e588e2ed81b9809798906a9d1c9327ecdb535cadde190da0"
+    },
+    "circuits/q2262_inv_12and_ad2_slp.json": {
+      "bytes": 3286,
+      "sha256": "8b175cd3c8322bced039e17df953fcebb49910b04f911bfc09fa94fc53cde500"
+    },
+    "circuits/q2263_inv_15and_ad2_slp.json": {
+      "bytes": 4273,
+      "sha256": "387c8c08a7defc0b0990323e8e91a1f53449a9d1f84ed7fffe630582cf41b0d7"
+    },
+    "circuits/sc2000_6bit_19and_ad3_slp.json": {
+      "bytes": 5405,
+      "sha256": "73e054f4bf359e0216d4368ec4059379ca4f273460c526a8a2ea2230ead735bf"
+    },
+    "circuits/speedy6_official_15and_ad3_slp.json": {
+      "bytes": 4232,
+      "sha256": "d96c0956d4c418b0e98a9997adfe18ae3dd735a834022f20328145be4c0c8370"
+    },
+    "circuits/speedy_bdm_17and_ad3_slp.json": {
+      "bytes": 4409,
+      "sha256": "7c1b43a8dd99f5d8c4e248bff85b8e97e587da8c0ab6a7a95be307e360982b7d"
+    },
+    "circuits/x11_6_14and_ad2_slp.json": {
+      "bytes": 4223,
+      "sha256": "a442a5b9a6442f2d3333bd941d2b0fe8f98f668a633ca546cfb744b0231c6b36"
+    },
+    "circuits/x13_6_15and_ad2_slp.json": {
+      "bytes": 4357,
+      "sha256": "45ee2e8c693b2596356835cb1fc1ef022bbfeb093b32f9769fbb4a9c0c3b123f"
+    },
+    "circuits/x15_6_15and_ad2_slp.json": {
+      "bytes": 4317,
+      "sha256": "d0419d8212962107e37f3bc6cd1b2f19c361f26cb823b349cd640d9ca9c618ba"
+    },
+    "circuits/x19_6_15and_ad2_slp.json": {
+      "bytes": 4351,
+      "sha256": "8983290710d04a9536efb9c2d97eb9bffa0b562f26bc363490e817f9ea78bac8"
+    },
+    "circuits/x21_6_7and_ad2_slp.json": {
+      "bytes": 2414,
+      "sha256": "a89b69ccd7cb47a3ee5c18642930f0ff7109c37e73db699c5bddaf5aae9a4000"
+    },
+    "lean4/BDM_QInv_AD2_Records.lean": {
+      "bytes": 8197,
+      "sha256": "00e4b554aec86850223ddccd9e8ee368ac90cd9b7c6dabf8e5d66b56cf06676e"
+    },
+    "lean4/Batch5_Q2263_X13_X19_15_AD2.lean": {
+      "bytes": 9670,
+      "sha256": "edaecbc0e0c3f20bc9a4bb0a8127d0b4efcf4c3a8c24c2c0342aee2f0c8e5044"
+    },
+    "lean4/Batch6_Speedy15_SBDM17_Q2259_X21.lean": {
+      "bytes": 11095,
+      "sha256": "1b0358423572d5325b6b101d0783adc73c50c94a88eca37e39306b788ae76dff"
+    },
+    "lean4/Dillon43_Fides47_10_AD3.lean": {
+      "bytes": 6253,
+      "sha256": "e8e92d1fe1ecdc815054bb9a325742b448cf80d641a603f8ffd4e608067c938f"
+    },
+    "lean4/DillonFides10_AD3.lean": {
+      "bytes": 6270,
+      "sha256": "ec4c2d9dac93eb5132ae61482b3678d7e74379120793fe08d2ad9f80752b074d"
+    },
+    "lean4/GF64_X31_SC2000_19_AD3.lean": {
+      "bytes": 10797,
+      "sha256": "04b39d8df6781d61ca1ea7df6b5427733f7255129668492dd93f9f0d31c6414b"
+    },
+    "lean4/Q2256_12_AD2.lean": {
+      "bytes": 4578,
+      "sha256": "4913181918bdf8313e8136692a8cd7104b2b309e65c0444b39ead51dd4e4df3d"
+    },
+    "lean4/Speedy17_X11_X15_Records.lean": {
+      "bytes": 9650,
+      "sha256": "702dea7693877f86d149cd11195dae05b628a9a6d5ec539e0745d54b40a532b1"
+    },
+    "lean4/SpeedyBDM18_AD3.lean": {
+      "bytes": 5070,
+      "sha256": "0bf684f6cf97859a0413eb51d96ff8796582abd7d9d0686036d8af1e3ad4f634"
+    },
+    "lean4/Wave2C_Speedy16_Q2262_12_Records.lean": {
+      "bytes": 6816,
+      "sha256": "d9aca22dee1183eeae06e8d3136d13d48158245d3f978d7dcc04e1dd71e3081e"
+    },
+    "lean4/transcripts/lean4_batch2_cert_transcript.txt": {
+      "bytes": 2452,
+      "sha256": "f342c4a6cf859bbe523586002a017320edf13bfeac0f405bc1aa4cbf2952a212"
+    },
+    "lean4/transcripts/lean4_batch3_cert_transcript.txt": {
+      "bytes": 1348,
+      "sha256": "de2d264bb610e4306ec3406dff2e002758e5ef61857d729f5e407fafbd212290"
+    },
+    "lean4/transcripts/lean4_batch4b_cert_transcript.txt": {
+      "bytes": 1113,
+      "sha256": "9f92ec4d0126b58ceedf045fc52dbda88b28bd4f8306e59ee5188ba00218cb15"
+    },
+    "lean4/transcripts/lean4_batch5_cert_transcript.txt": {
+      "bytes": 1413,
+      "sha256": "367f56d4fae94f4c36cc15c7d90d1f00c64ef312089df8a612a8c6a29cdf8898"
+    },
+    "lean4/transcripts/lean4_batch6_cert_transcript.txt": {
+      "bytes": 1878,
+      "sha256": "d4ce6224c90b8e39d94081bdde207fd801a1ea6a88083eb8d30c620c1a1e1429"
+    },
+    "lean4/transcripts/lean4_cert_transcript.txt": {
+      "bytes": 1236,
+      "sha256": "e3213e2e9eb9e0d53e0cb3f45516c784cb94d07040b04fd9a24b1670b538f15f"
+    },
+    "lean4/transcripts/lean4_gf64_cert_transcript.txt": {
+      "bytes": 1528,
+      "sha256": "4dbbddcde3ad1d50558c2894e8cabed61cbdf0a61c2819ca6d4d512047b18cf0"
+    },
+    "lean4/transcripts/lean4_q2256_cert_transcript.txt": {
+      "bytes": 641,
+      "sha256": "270c8a134d7b4c3e58240e468c3b95951ed1abb3570e600c7b7da1b9d047cce3"
+    },
+    "lean4/transcripts/lean4_sbdm18_cert_transcript.txt": {
+      "bytes": 658,
+      "sha256": "f13058cbeea1f7544f583ca9a9cd3c52ca3d6201820d7b9cf01a221cf14cf4b9"
+    },
+    "results_table.tex": {
+      "bytes": 1821,
+      "sha256": "c31ef8ce97d2492ff3b88d93db77dcae28e1ac16d66e065e903bfd5de9a8fef2"
+    },
+    "src/bp_slp_opt.cpp": {
+      "bytes": 21593,
+      "sha256": "524e1f4152702b90c55fc02011c01ad857823c09a5dacade73b76f8435a976f3"
+    },
+    "src/mc_exact_gpu.cu": {
+      "bytes": 108384,
+      "sha256": "ce599408e1c59e7675fba3506fc065ec29badcd96d67d8d23df8feeffe436270"
+    },
+    "verify_all_records.py": {
+      "bytes": 15776,
+      "sha256": "5cdcfd3e94df362e091705831f6944553af75bd5b3fc4328553311d3bc1d447a"
+    }
+  }
+}

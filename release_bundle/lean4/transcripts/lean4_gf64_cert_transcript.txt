@@ -1,0 +1,26 @@
+=== LEAN VERSION ===
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+=== CHECK GF64_X31_SC2000_19_AD3.lean ===
+(exit 0 — zero warnings, zero errors, pure-kernel `by decide`, finite `maxRecDepth 20000`, `maxHeartbeats 4000000`, zero `sorryAx`, zero `native_decide` / `Lean.ofReduceBool`)
+=== CHECK AXIOMS ===
+'gf64_x62_acyclic' does not depend on any axioms
+'gf64_x62_and_count' depends on axioms: [propext, Classical.choice]
+'gf64_x62_not_count' depends on axioms: [propext, Classical.choice]
+'gf64_x62_total' does not depend on any axioms
+'gf64_x62_and_depth' does not depend on any axioms
+'gf64_x62_correct' depends on axioms: [propext, Classical.choice]
+'gf64_x31_acyclic' does not depend on any axioms
+'gf64_x31_and_count' depends on axioms: [propext, Classical.choice]
+'gf64_x31_not_count' depends on axioms: [propext, Classical.choice]
+'gf64_x31_total' does not depend on any axioms
+'gf64_x31_and_depth' does not depend on any axioms
+'gf64_x31_correct' depends on axioms: [propext, Classical.choice]
+'gf64_x31_bijective' does not depend on any axioms
+'sc2000_acyclic' does not depend on any axioms
+'sc2000_and_count' depends on axioms: [propext, Classical.choice]
+'sc2000_not_count' depends on axioms: [propext, Classical.choice]
+'sc2000_total' does not depend on any axioms
+'sc2000_and_depth' does not depend on any axioms
+'sc2000_correct' depends on axioms: [propext, Classical.choice]
+'sc2000_bijective' does not depend on any axioms
+LEAN4_GF64_CERT_EXACT_OK

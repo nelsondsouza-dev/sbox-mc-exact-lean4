@@ -1,0 +1,27 @@
+=== LEAN VERSION ===
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+=== CHECK Batch5_Q2263_X13_X19_15_AD2.lean ===
+=== AXIOMS Batch5_Q2263_X13_X19_15_AD2.lean ===
+'q2263_inv_acyclic' does not depend on any axioms
+'q2263_inv_and_count' depends on axioms: [propext, Classical.choice]
+'q2263_inv_not_count' depends on axioms: [propext, Classical.choice]
+'q2263_inv_total' does not depend on any axioms
+'q2263_inv_and_depth' does not depend on any axioms
+'q2263_inv_correct' depends on axioms: [propext, Classical.choice]
+'q2263_inv_bijective' does not depend on any axioms
+'x13_acyclic' does not depend on any axioms
+'x13_and_count' depends on axioms: [propext, Classical.choice]
+'x13_not_count' depends on axioms: [propext, Classical.choice]
+'x13_total' does not depend on any axioms
+'x13_and_depth' does not depend on any axioms
+'x13_correct' depends on axioms: [propext, Classical.choice]
+'x13_bijective' does not depend on any axioms
+'x19_acyclic' does not depend on any axioms
+'x19_and_count' depends on axioms: [propext, Classical.choice]
+'x19_not_count' depends on axioms: [propext, Classical.choice]
+'x19_total' does not depend on any axioms
+'x19_and_depth' does not depend on any axioms
+'x19_correct' depends on axioms: [propext, Classical.choice]
+'x19_bijective' does not depend on any axioms
+OK_Batch5_Q2263_X13_X19_15_AD2.lean
+LEAN4_B5_EXACT_OK

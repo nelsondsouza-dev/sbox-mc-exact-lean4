@@ -1,0 +1,20 @@
+=== LEAN VERSION ===
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+=== CHECK DillonFides10_AD3.lean ===
+(exit 0 — zero warnings, zero errors, pure-kernel `by decide`, finite `maxRecDepth 20000`, `maxHeartbeats 4000000`, zero `sorryAx`, zero `native_decide` / `Lean.ofReduceBool`)
+=== CHECK AXIOMS ===
+'dillon10_ad3_acyclic' does not depend on any axioms
+'dillon10_ad3_and_count' depends on axioms: [propext, Classical.choice]
+'dillon10_ad3_not_count' depends on axioms: [propext, Classical.choice]
+'dillon10_ad3_total' does not depend on any axioms
+'dillon10_ad3_and_depth' does not depend on any axioms
+'dillon10_ad3_correct' depends on axioms: [propext, Classical.choice]
+'dillon10_bijective' does not depend on any axioms
+'dillon10_apn' depends on axioms: [propext, Classical.choice]
+'fides10_ad3_acyclic' does not depend on any axioms
+'fides10_ad3_and_count' depends on axioms: [propext, Classical.choice]
+'fides10_ad3_not_count' depends on axioms: [propext, Classical.choice]
+'fides10_ad3_total' does not depend on any axioms
+'fides10_ad3_and_depth' does not depend on any axioms
+'fides10_ad3_correct' depends on axioms: [propext, Classical.choice]
+LEAN4_CERT_EXACT_OK

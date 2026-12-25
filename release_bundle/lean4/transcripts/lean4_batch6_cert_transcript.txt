@@ -1,0 +1,33 @@
+=== LEAN VERSION ===
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+=== CHECK Batch6_Speedy15_SBDM17_Q2259_X21.lean ===
+=== AXIOMS Batch6_Speedy15_SBDM17_Q2259_X21.lean ===
+'speedy6_15_acyclic' does not depend on any axioms
+'speedy6_15_and_count' depends on axioms: [propext, Classical.choice]
+'speedy6_15_not_count' depends on axioms: [propext, Classical.choice]
+'speedy6_15_total' does not depend on any axioms
+'speedy6_15_and_depth' does not depend on any axioms
+'speedy6_15_correct' depends on axioms: [propext, Classical.choice]
+'speedy6_15_bijective' does not depend on any axioms
+'speedy_bdm_17_acyclic' does not depend on any axioms
+'speedy_bdm_17_and_count' depends on axioms: [propext, Classical.choice]
+'speedy_bdm_17_not_count' depends on axioms: [propext, Classical.choice]
+'speedy_bdm_17_total' does not depend on any axioms
+'speedy_bdm_17_and_depth' does not depend on any axioms
+'speedy_bdm_17_correct' depends on axioms: [propext, Classical.choice]
+'speedy_bdm_17_bijective' does not depend on any axioms
+'q2259_inv_acyclic' does not depend on any axioms
+'q2259_inv_and_count' depends on axioms: [propext, Classical.choice]
+'q2259_inv_not_count' depends on axioms: [propext, Classical.choice]
+'q2259_inv_total' does not depend on any axioms
+'q2259_inv_and_depth' does not depend on any axioms
+'q2259_inv_correct' depends on axioms: [propext, Classical.choice]
+'q2259_inv_bijective' does not depend on any axioms
+'x21_7_acyclic' does not depend on any axioms
+'x21_7_and_count' depends on axioms: [propext, Classical.choice]
+'x21_7_not_count' depends on axioms: [propext, Classical.choice]
+'x21_7_total' does not depend on any axioms
+'x21_7_and_depth' does not depend on any axioms
+'x21_7_correct' depends on axioms: [propext, Classical.choice]
+OK_Batch6_Speedy15_SBDM17_Q2259_X21.lean
+LEAN4_B6_EXACT_OK
