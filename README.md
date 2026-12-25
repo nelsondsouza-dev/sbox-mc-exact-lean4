@@ -3,6 +3,7 @@
 Formally verified low-depth multiplicative-complexity circuits for **19 distinct 6-bit cryptographic S-boxes and power maps** spanning **14 distinct affine equivalence classes**, verified exhaustively over all 64 inputs and certified in the pure kernel of Lean 4.37.1 with zero Mathlib, zero `sorryAx`, and zero `native_decide` (**151 unique theorems**, 165 theorem entries across nine verbatim transcripts).
 
 - **Preprint PDF:** [`mc_exact_paper.pdf`](./mc_exact_paper.pdf)
+- **Zenodo DOI:** [`10.5281/zenodo.25638998`](https://doi.org/10.5281/zenodo.25638998) (concept DOI: [`10.5281/zenodo.25638997`](https://doi.org/10.5281/zenodo.25638997))
 - **Author:** Nelson Dsouza (Independent Researcher, `nelson@adaptiveweights.com`, ORCID [`0009-0008-5328-2722`](https://orcid.org/0009-0008-5328-2722))
 
 ## Headline Results
