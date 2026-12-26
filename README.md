@@ -4,6 +4,7 @@ Formally verified low-depth multiplicative-complexity circuits for **19 distinct
 
 - **Preprint PDF (v3):** [`mc_exact_paper.pdf`](./mc_exact_paper.pdf)
 - **Zenodo DOI (v3):** [`10.5281/zenodo.25645600`](https://doi.org/10.5281/zenodo.25645600) (concept DOI: [`10.5281/zenodo.25638997`](https://doi.org/10.5281/zenodo.25638997))
+- **Plain-language summary:** [nelsondsouza.dev/research/sbox-mc-exact-lean4](https://www.nelsondsouza.dev/research/sbox-mc-exact-lean4)
 - **Author:** Nelson Dsouza (Independent Researcher, `nelson@adaptiveweights.com`, ORCID [`0009-0008-5328-2722`](https://orcid.org/0009-0008-5328-2722))
 
 ## Headline Results
