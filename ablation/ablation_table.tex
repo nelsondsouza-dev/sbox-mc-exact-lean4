@@ -1,0 +1,36 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Equal-compute $2 \times 2$ factorial + cold baseline SA ablation across four 6-bit targets ($N=20$ paired seeds per cell, 64 chains per seed; \texttt{Best $(r_{\mathrm{def}}, w_{\mathrm{ham}})$} reports the actual minimum-energy run tuple, never independent minima). Matching \texttt{mc\_exact\_gpu.cu} verbatim, \texttt{*\_no\_restart} (\texttt{warm\_mode=2}, \texttt{--no-restart}) performs elitist reversion to chain-best $(L, R)$ with cyclic sawtooth reheating ($1.5T \to 0.25T$), while \texttt{*\_with\_restart} (\texttt{warm\_mode=1}, default) resets 50\% of chains to perturbed warm starts and 50\% to cold-random gates. Unsolved runs are censored at $N_{\mathrm{evals}}$. Exact two-sided McNemar $p$-values and Benjamini--Hochberg FDR $q$-values compare each arm against \texttt{cool\_no\_restart} across all 16 pairwise comparisons.}
+\label{tab:pillar2_ablation}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Target ($N_{\mathrm{evals}}$) & Arm & Solved & Rate & Median Evals (IQR) & Mean $(r_{\mathrm{def}}, w_{\mathrm{ham}})$ & Best $(r_{\mathrm{def}}, w_{\mathrm{ham}})$ & $p_{\mathrm{McNemar}}$ & $q_{\mathrm{BH}}$ \\
+\midrule
+SPEEDY-6 ($17 \to 16$, $\mathrm{AD}=3$) (60.00M) & \texttt{cool\_no\_restart} & 10/20 & 50\% & 59.48M (20.75M) & (0.50, 0.50) & (0, 0) & --- & --- \\
+ & \texttt{cool\_with\_restart} & 0/20 & 0\% & 60.00M (0) & (1.00, 1.70) & (1, 1) & 0.0020 & 0.0045 \\
+ & \texttt{hot\_no\_restart} & 1/20 & 5\% & 60.00M (0) & (0.95, 1.75) & (0, 0) & 0.0117 & 0.0234 \\
+ & \texttt{hot\_with\_restart} & 0/20 & 0\% & 60.00M (0) & (1.00, 2.40) & (1, 2) & 0.0020 & 0.0045 \\
+ & \texttt{cold\_cool} & 0/20 & 0\% & 60.00M (0) & (1.00, 2.80) & (1, 1) & 0.0020 & 0.0045 \\
+\midrule
+$\mathrm{SPEEDY}_{\mathrm{BDM}}$ ($18 \to 17$, $\mathrm{AD}=3$) (75.00M) & \texttt{cool\_no\_restart} & 4/20 & 20\% & 75.00M (0) & (0.80, 0.80) & (0, 0) & --- & --- \\
+ & \texttt{cool\_with\_restart} & 1/20 & 5\% & 75.00M (0) & (0.95, 1.35) & (0, 0) & 0.3750 & 0.4000 \\
+ & \texttt{hot\_no\_restart} & 0/20 & 0\% & 75.00M (0) & (1.00, 1.85) & (1, 1) & 0.1250 & 0.1538 \\
+ & \texttt{hot\_with\_restart} & 0/20 & 0\% & 75.00M (0) & (1.00, 2.30) & (1, 1) & 0.1250 & 0.1538 \\
+ & \texttt{cold\_cool} & 0/20 & 0\% & 75.00M (0) & (1.00, 3.20) & (1, 2) & 0.1250 & 0.1538 \\
+\midrule
+$Q_{2262}^{-1}$ ($13 \to 12$, $\mathrm{AD}=2$) (55.0k) & \texttt{cool\_no\_restart} & 10/20 & 50\% & 54.5k (34.6k) & (0.50, 7.20) & (0, 0) & --- & --- \\
+ & \texttt{cool\_with\_restart} & 7/20 & 35\% & 55.0k (21.1k) & (0.65, 9.60) & (0, 0) & 0.3750 & 0.4000 \\
+ & \texttt{hot\_no\_restart} & 10/20 & 50\% & 50.2k (37.3k) & (0.50, 6.70) & (0, 0) & 1.0000 & 1.0000 \\
+ & \texttt{hot\_with\_restart} & 5/20 & 25\% & 55.0k (4.5k) & (0.75, 11.00) & (0, 0) & 0.1250 & 0.1538 \\
+ & \texttt{cold\_cool} & 0/20 & 0\% & 55.0k (0) & (5.45, 83.30) & (5, 78) & 0.0020 & 0.0045 \\
+\midrule
+$\mathrm{GF}(2^6)\;X^{15}$ ($16 \to 15$, $\mathrm{AD}=2$) (11.00M) & \texttt{cool\_no\_restart} & 14/20 & 70\% & 8.82M (4.07M) & (0.30, 1.40) & (0, 0) & --- & --- \\
+ & \texttt{cool\_with\_restart} & 0/20 & 0\% & 11.00M (0) & (1.00, 10.70) & (1, 6) & 0.0001 & 0.0007 \\
+ & \texttt{hot\_no\_restart} & 8/20 & 40\% & 11.00M (1.63M) & (0.60, 4.40) & (0, 0) & 0.0703 & 0.1250 \\
+ & \texttt{hot\_with\_restart} & 0/20 & 0\% & 11.00M (0) & (1.00, 11.90) & (1, 6) & 0.0001 & 0.0007 \\
+ & \texttt{cold\_cool} & 0/20 & 0\% & 11.00M (0) & (3.90, 48.50) & (3, 42) & 0.0001 & 0.0007 \\
+\bottomrule
+\end{tabular}
+\end{table*}
