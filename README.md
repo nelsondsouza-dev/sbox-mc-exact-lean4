@@ -3,7 +3,7 @@
 Formally verified low-depth multiplicative-complexity circuits for **19 distinct 6-bit cryptographic S-boxes and power maps** spanning **14 distinct affine equivalence classes**, verified exhaustively over all 64 inputs and certified in the pure kernel of Lean 4.37.1 with zero Mathlib, zero `sorryAx`, and zero `native_decide` (**151 unique theorems**, 165 theorem entries across 10 Lean files and 9 verbatim transcripts), accompanied by a **248-design Yosys 0.33 / Nangate45 masked hardware and pre-layout NLDM static timing evaluation**, **full-circuit `d = 1` `PROLEAD` simulation across all three Appendix A S-boxes**, **$\mathbb{F}_2$ idempotence degree-rank bounds and ANF+native-XOR CryptoMiniSat5 exclusions**, and a **400-run paired equal-compute solver ablation**.
 
 - **Preprint PDF (v5):** [`mc_exact_paper.pdf`](./mc_exact_paper.pdf) (18 pages, `iacrtrans.cls`, BeatArXiv PR #166 merged)
-- **Zenodo Concept DOI:** [`10.5281/zenodo.25638997`](https://doi.org/10.5281/zenodo.25638997) (prior published v4 DOI: [`10.5281/zenodo.25679608`](https://doi.org/10.5281/zenodo.25679608); v5 version DOI will be linked here after deposit)
+- **Zenodo DOI (v5):** [`10.5281/zenodo.25692633`](https://doi.org/10.5281/zenodo.25692633) (concept DOI: [`10.5281/zenodo.25638997`](https://doi.org/10.5281/zenodo.25638997); prior published v4 DOI: [`10.5281/zenodo.25679608`](https://doi.org/10.5281/zenodo.25679608))
 - **Plain-language summary:** [nelsondsouza.dev/research/sbox-mc-exact-lean4](https://www.nelsondsouza.dev/research/sbox-mc-exact-lean4)
 - **Author:** Nelson Dsouza (Independent Researcher, `nelson@adaptiveweights.com`, ORCID [`0009-0008-5328-2722`](https://orcid.org/0009-0008-5328-2722))
 
