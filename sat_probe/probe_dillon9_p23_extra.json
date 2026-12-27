@@ -1,0 +1,102 @@
+[
+  {
+    "name": "dillon9_3_5_1",
+    "slp_file": "cert__dillon_2010_6bit_10and_ad3_43g_slp.json",
+    "schedule": [
+      3,
+      5,
+      1
+    ],
+    "pinned": false,
+    "order_sym_break": true,
+    "rref_sym_break": true,
+    "threads": 4,
+    "cpu_limit": 80.0,
+    "status": "UNKNOWN",
+    "verified_lut": null,
+    "encode_sec": 0.012,
+    "wall_solve_sec": 20.209,
+    "nvars": 9221,
+    "nclauses": 18804,
+    "nxors": 3204,
+    "solution_masks": null,
+    "conflicts_reported": 471297,
+    "cms_cpu_sec": 79.98,
+    "subprocess_wall_sec": 20.272
+  },
+  {
+    "name": "dillon9_3_4_2",
+    "slp_file": "cert__dillon_2010_6bit_10and_ad3_43g_slp.json",
+    "schedule": [
+      3,
+      4,
+      2
+    ],
+    "pinned": false,
+    "order_sym_break": true,
+    "rref_sym_break": true,
+    "threads": 4,
+    "cpu_limit": 80.0,
+    "status": "UNKNOWN",
+    "verified_lut": null,
+    "encode_sec": 0.008,
+    "wall_solve_sec": 20.337,
+    "nvars": 9669,
+    "nclauses": 20071,
+    "nxors": 3254,
+    "solution_masks": null,
+    "conflicts_reported": 465315,
+    "cms_cpu_sec": 79.99,
+    "subprocess_wall_sec": 20.4
+  },
+  {
+    "name": "dillon9_2_6_1",
+    "slp_file": "cert__dillon_2010_6bit_10and_ad3_43g_slp.json",
+    "schedule": [
+      2,
+      6,
+      1
+    ],
+    "pinned": false,
+    "order_sym_break": true,
+    "rref_sym_break": true,
+    "threads": 4,
+    "cpu_limit": 80.0,
+    "status": "UNKNOWN",
+    "verified_lut": null,
+    "encode_sec": 0.011,
+    "wall_solve_sec": 20.67,
+    "nvars": 9045,
+    "nclauses": 18225,
+    "nxors": 3212,
+    "solution_masks": null,
+    "conflicts_reported": 395709,
+    "cms_cpu_sec": 79.99,
+    "subprocess_wall_sec": 20.734
+  },
+  {
+    "name": "dillon9_2_5_2",
+    "slp_file": "cert__dillon_2010_6bit_10and_ad3_43g_slp.json",
+    "schedule": [
+      2,
+      5,
+      2
+    ],
+    "pinned": false,
+    "order_sym_break": true,
+    "rref_sym_break": true,
+    "threads": 4,
+    "cpu_limit": 80.0,
+    "status": "UNKNOWN",
+    "verified_lut": null,
+    "encode_sec": 0.015,
+    "wall_solve_sec": 20.363,
+    "nvars": 9627,
+    "nclauses": 19886,
+    "nxors": 3264,
+    "solution_masks": null,
+    "conflicts_reported": 415271,
+    "cms_cpu_sec": 79.98,
+    "subprocess_wall_sec": 20.507
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "cms_tt_dillon_3_2_1t",
+    "schedule": [
+      3,
+      2
+    ],
+    "order_sym_break": false,
+    "threads": 1,
+    "time_limit": 30.0,
+    "status": "UNKNOWN",
+    "encode_sec": 0.005,
+    "solve_sec": 30.621,
+    "nvars": 3735,
+    "nclauses": 8904,
+    "nxors": 1008,
+    "conflicts_reported": 1863902,
+    "cms_cpu_sec": 30.0,
+    "subprocess_wall_sec": 30.651
+  },
+  {
+    "name": "cms_tt_dillon_3_2_4t",
+    "schedule": [
+      3,
+      2
+    ],
+    "order_sym_break": false,
+    "threads": 4,
+    "time_limit": 55.0,
+    "status": "UNKNOWN",
+    "encode_sec": 0.003,
+    "solve_sec": 14.988,
+    "nvars": 3735,
+    "nclauses": 8904,
+    "nxors": 1008,
+    "conflicts_reported": 816478,
+    "cms_cpu_sec": 55.0,
+    "subprocess_wall_sec": 15.029
+  }
+]

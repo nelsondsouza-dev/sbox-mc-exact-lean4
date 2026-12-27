@@ -210,7 +210,7 @@ def build_bounds_tex(bounds_data):
 
 def build_readme(meta, by_cid, pini, bounds_data):
     lines = [
-        "# Paper #2 v4 — Post-Synthesis Masked Hardware Evaluation",
+        "# Paper #2 — Post-Synthesis Masked Hardware Evaluation (built in v4, unchanged in v5)",
         "",
         "I synthesized and verified all 19 certified 6-bit circuits alongside all 12 publicly pinned baseline ASTs (31 ASTs total) across four gadget configurations (`dom`, `hpc2_sym`, `hpc2_canon`, `hpc2_min`) and two masking orders (`d = 1, 2`) — **248 masked Verilog designs** — through **Yosys 0.33** and **Icarus Verilog 12.0** inside `tches-yosys:ubuntu24` (bounded to 4 cores / 12 GB RAM) mapped to **Nangate45**.",
         "",
@@ -233,14 +233,20 @@ def build_readme(meta, by_cid, pini, bounds_data):
         )
     lines.extend([
         "",
+        "## Pre-Layout Nangate45 Static Timing (`qw3_timing_results.json`)",
+        "",
+        "- `scripts/extract_timing_v5.py` runs full 2D Liberty NLDM static timing analysis (`PI -> DFF.D`, `DFF.CK -> DFF.D`, `DFF.CK -> PO`, typical `1.10 V / 25 C`, ideal clock, zero wire RC) across all **248/248** masked designs with exact `comb_cells`, `total_ff_cells`, and `total_ge` parity: $T_{\\min} \\in [0.3771, 0.8317]\\text{ ns}$ ($f_{\\max} \\in [1202.35, 2651.62]\\text{ MHz}$); `202` `DFF->DFF`, `28` `DFF->PO`, and `18` `PI->DFF` critical paths.",
+        "- Cross-checked against `yosys-abc stime`: `0.00%` error on a 7-gate unate benchmark (`130.76 ps` vs. `130.76 ps`); `-1.86%` to `-6.51%` delta on masked XOR/XNOR cones due to ABC `sclLiberty` merging mutually exclusive `when` timing blocks (`B` vs. `!B`).",
+        "",
         "## Reproducibility",
         "",
-        "This directory intentionally stores only scripts, normalized SLP inputs, the Nangate45 Liberty file, and structured JSON/LaTeX outputs (`hardware_results.json`, `pini_audit_results.json`, `x31_sc2000_bounds.json`, `hardware_table_v4.tex`, `bounds_table_v4.tex`). Generated Verilog RTL and Yosys JSON netlists are **not** committed here; regenerate them deterministically with:",
+        "This directory intentionally stores only scripts, normalized SLP inputs, the Nangate45 Liberty file, and structured JSON/LaTeX outputs (`hardware_results.json`, `pini_audit_results.json`, `x31_sc2000_bounds.json`, `qw3_timing_results.json`, `hardware_table_v4.tex`, `bounds_table_v4.tex`). Generated Verilog RTL and Yosys JSON netlists are **not** committed here; regenerate them deterministically with:",
         "",
         "```bash",
         "python3 scripts/run_matrix_v4.py",
         "python3 scripts/analytical_bounds.py",
         "python3 scripts/generate_reports_v4.py",
+        "python3 scripts/extract_timing_v5.py --scope all --out-dir .",
         "```",
         "",
     ])

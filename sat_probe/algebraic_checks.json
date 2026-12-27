@@ -1,0 +1,54 @@
+{
+  "homogeneous_anf_ranks": {
+    "Dillon-2010": {
+      "deg_6_homog_rank": 0,
+      "deg_5_homog_rank": 0,
+      "deg_4_homog_rank": 3,
+      "deg_3_homog_rank": 6,
+      "deg_2_homog_rank": 6
+    },
+    "FIDES-96": {
+      "deg_6_homog_rank": 0,
+      "deg_5_homog_rank": 0,
+      "deg_4_homog_rank": 3,
+      "deg_3_homog_rank": 6,
+      "deg_2_homog_rank": 6
+    },
+    "GF64_X62": {
+      "deg_6_homog_rank": 0,
+      "deg_5_homog_rank": 6,
+      "deg_4_homog_rank": 6,
+      "deg_3_homog_rank": 6,
+      "deg_2_homog_rank": 6
+    },
+    "SC2000-6": {
+      "deg_6_homog_rank": 0,
+      "deg_5_homog_rank": 6,
+      "deg_4_homog_rank": 6,
+      "deg_3_homog_rank": 6,
+      "deg_2_homog_rank": 6
+    },
+    "Q2260_inv": {
+      "deg_6_homog_rank": 0,
+      "deg_5_homog_rank": 0,
+      "deg_4_homog_rank": 0,
+      "deg_3_homog_rank": 6,
+      "deg_2_homog_rank": 6
+    }
+  },
+  "p1_rank2_pairs_ad2": {
+    "rank2_pairs_checked": 1953,
+    "max_deg3_homog_dim": 4,
+    "example_pair": [
+      1,
+      2
+    ],
+    "elapsed_sec": 0.141
+  },
+  "dillon_gl62_automorphism_check": {
+    "nvars": 8892,
+    "status": "UNSAT",
+    "automorphism_group": "{I}",
+    "elapsed_sec": 3.096
+  }
+}

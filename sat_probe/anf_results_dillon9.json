@@ -1,0 +1,119 @@
+[
+  {
+    "name": "sanity_pinned_dillon10_3_3_4",
+    "schedule": [
+      3,
+      3,
+      4
+    ],
+    "threads": 1,
+    "time_limit": 15.0,
+    "status": "SAT",
+    "verified_lut": true,
+    "encode_sec": 0.013,
+    "solve_sec": 0.0,
+    "nvars": 11145,
+    "nclauses": 23421,
+    "nxors": 3555
+  },
+  {
+    "name": "sanity_unpinned_x21_3_4",
+    "schedule": [
+      3,
+      4
+    ],
+    "threads": 1,
+    "time_limit": 30.0,
+    "status": "UNKNOWN",
+    "verified_lut": null,
+    "encode_sec": 0.008,
+    "solve_sec": 30.207,
+    "nvars": 6261,
+    "nclauses": 11697,
+    "nxors": 2616
+  },
+  {
+    "name": "gate1_anf_dillon_3_2_ad2",
+    "schedule": [
+      3,
+      2
+    ],
+    "threads": 1,
+    "time_limit": 15.0,
+    "status": "UNSAT",
+    "verified_lut": null,
+    "encode_sec": 0.006,
+    "solve_sec": 0.018,
+    "nvars": 3931,
+    "nclauses": 6809,
+    "nxors": 1938
+  },
+  {
+    "name": "anf_dillon9_3_3_3",
+    "schedule": [
+      3,
+      3,
+      3
+    ],
+    "threads": 1,
+    "time_limit": 30.0,
+    "status": "UNKNOWN",
+    "verified_lut": null,
+    "encode_sec": 0.016,
+    "solve_sec": 30.209,
+    "nvars": 9876,
+    "nclauses": 20358,
+    "nxors": 3339
+  },
+  {
+    "name": "anf_dillon9_2_3_4",
+    "schedule": [
+      2,
+      3,
+      4
+    ],
+    "threads": 1,
+    "time_limit": 30.0,
+    "status": "UNKNOWN",
+    "verified_lut": null,
+    "encode_sec": 0.012,
+    "solve_sec": 30.218,
+    "nvars": 10014,
+    "nclauses": 20698,
+    "nxors": 3352
+  },
+  {
+    "name": "anf_dillon9_3_2_4",
+    "schedule": [
+      3,
+      2,
+      4
+    ],
+    "threads": 1,
+    "time_limit": 30.0,
+    "status": "UNKNOWN",
+    "verified_lut": null,
+    "encode_sec": 0.013,
+    "solve_sec": 30.433,
+    "nvars": 9788,
+    "nclauses": 20095,
+    "nxors": 3338
+  },
+  {
+    "name": "anf_dillon9_4_2_3",
+    "schedule": [
+      4,
+      2,
+      3
+    ],
+    "threads": 1,
+    "time_limit": 30.0,
+    "status": "UNSAT",
+    "verified_lut": null,
+    "encode_sec": 0.012,
+    "solve_sec": 8.925,
+    "nvars": 9516,
+    "nclauses": 19365,
+    "nxors": 3322
+  }
+]
