@@ -612,7 +612,7 @@ def simulate_netlist(pi_canon, po_canon, leaf_cells, comb_topo, lib_cells, expec
 
 
 if __name__ == "__main__":
-    WORK = "hardware_eval"
+    WORK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     lib_cells = parse_liberty(os.path.join(WORK, "lib/NangateOpenCellLibrary_typical.lib"))
     slp = json.load(open(os.path.join(WORK, "slp_normalized/cert__dillon_2010_6bit_10and_ad3_43g_slp.json")))
     for g, lg in [("dom", 1), ("hpc2", 2)]:

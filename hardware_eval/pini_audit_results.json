@@ -1,0 +1,146 @@
+{
+  "method": "Exact exhaustive bit-sliced truth-table verification of glitch-extended d-PINI (Cassiers et al., IEEE TC 2021, Def. 2) directly on Yosys 0.33 / Nangate45 synthesized gadget submodules.",
+  "scope_note": "Exhaustively proves single-gadget glitch-extended d-PINI for all probe sets |O| + |A| <= d over all input share and randomness assignments. Combined with the 248/248 netlist share-isolation taint and exact FF-depth audits, this establishes compositional glitch-extended d-PINI security for the HPC2 variants. Transition-extended probes, physical glitches/coupling, and statistical TVLA remain future work.",
+  "gadgets": [
+    {
+      "module": "dom_and_s2",
+      "order_d": 1,
+      "n_shares": 2,
+      "n_rnd_bits": 1,
+      "n_ffs": 4,
+      "n_comb_cells": 8,
+      "n_distinct_int_cones": 8,
+      "truth_table_rows_checked": 32,
+      "functional_parity": "PASS",
+      "probe_sets_checked": 1,
+      "glitch_extended_d_pini": "FAIL",
+      "first_fail_witness": {
+        "O": [],
+        "A_paths": [
+          "u_cross_0_1/$auto$ff.cc:266:slice$236"
+        ],
+        "probe_sources": [
+          "('a', 0)",
+          "('b', 1)",
+          "('r', 0)"
+        ]
+      },
+      "dependent_input_a_eq_b_leak": true
+    },
+    {
+      "module": "dom_and_s3",
+      "order_d": 2,
+      "n_shares": 3,
+      "n_rnd_bits": 3,
+      "n_ffs": 9,
+      "n_comb_cells": 21,
+      "n_distinct_int_cones": 21,
+      "truth_table_rows_checked": 512,
+      "functional_parity": "PASS",
+      "probe_sets_checked": 1,
+      "glitch_extended_d_pini": "FAIL",
+      "first_fail_witness": {
+        "O": [],
+        "A_paths": [
+          "u_cross_0_1/$auto$ff.cc:266:slice$304"
+        ],
+        "probe_sources": [
+          "('a', 0)",
+          "('b', 1)",
+          "('r', 0)"
+        ]
+      },
+      "dependent_input_a_eq_b_leak": true
+    },
+    {
+      "module": "hpc2_sym_and_s2",
+      "order_d": 1,
+      "n_shares": 2,
+      "n_rnd_bits": 1,
+      "n_ffs": 13,
+      "n_comb_cells": 14,
+      "n_distinct_int_cones": 19,
+      "truth_table_rows_checked": 32,
+      "functional_parity": "PASS",
+      "probe_sets_checked": 21,
+      "glitch_extended_d_pini": "PASS",
+      "first_fail_witness": null,
+      "dependent_input_a_eq_b_leak": false
+    },
+    {
+      "module": "hpc2_sym_and_s3",
+      "order_d": 2,
+      "n_shares": 3,
+      "n_rnd_bits": 3,
+      "n_ffs": 30,
+      "n_comb_cells": 39,
+      "n_distinct_int_cones": 45,
+      "truth_table_rows_checked": 512,
+      "functional_parity": "PASS",
+      "probe_sets_checked": 1176,
+      "glitch_extended_d_pini": "PASS",
+      "first_fail_witness": null,
+      "dependent_input_a_eq_b_leak": false
+    },
+    {
+      "module": "hpc2_canon_and_s2",
+      "order_d": 1,
+      "n_shares": 2,
+      "n_rnd_bits": 1,
+      "n_ffs": 11,
+      "n_comb_cells": 14,
+      "n_distinct_int_cones": 17,
+      "truth_table_rows_checked": 32,
+      "functional_parity": "PASS",
+      "probe_sets_checked": 19,
+      "glitch_extended_d_pini": "PASS",
+      "first_fail_witness": null,
+      "dependent_input_a_eq_b_leak": false
+    },
+    {
+      "module": "hpc2_canon_and_s3",
+      "order_d": 2,
+      "n_shares": 3,
+      "n_rnd_bits": 3,
+      "n_ffs": 27,
+      "n_comb_cells": 39,
+      "n_distinct_int_cones": 42,
+      "truth_table_rows_checked": 512,
+      "functional_parity": "PASS",
+      "probe_sets_checked": 1035,
+      "glitch_extended_d_pini": "PASS",
+      "first_fail_witness": null,
+      "dependent_input_a_eq_b_leak": false
+    },
+    {
+      "module": "hpc2_min_and_s2",
+      "order_d": 1,
+      "n_shares": 2,
+      "n_rnd_bits": 1,
+      "n_ffs": 9,
+      "n_comb_cells": 14,
+      "n_distinct_int_cones": 15,
+      "truth_table_rows_checked": 32,
+      "functional_parity": "PASS",
+      "probe_sets_checked": 17,
+      "glitch_extended_d_pini": "PASS",
+      "first_fail_witness": null,
+      "dependent_input_a_eq_b_leak": false
+    },
+    {
+      "module": "hpc2_min_and_s3",
+      "order_d": 2,
+      "n_shares": 3,
+      "n_rnd_bits": 3,
+      "n_ffs": 24,
+      "n_comb_cells": 39,
+      "n_distinct_int_cones": 39,
+      "truth_table_rows_checked": 512,
+      "functional_parity": "PASS",
+      "probe_sets_checked": 903,
+      "glitch_extended_d_pini": "PASS",
+      "first_fail_witness": null,
+      "dependent_input_a_eq_b_leak": false
+    }
+  ]
+}

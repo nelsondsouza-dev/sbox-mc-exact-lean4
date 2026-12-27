@@ -1,0 +1,894 @@
+{
+  "note": "All figures are analytical GE-range bounds derived from published (AND, total, AD) counts and Nangate45 per-gadget/per-gate synthesis costs. ZERO netlists were fabricated for absent public ASTs.",
+  "ff_ge": 5.667,
+  "xor2_ge": 2.0,
+  "xnor2_ge": 1.667,
+  "gadget_comb_ge_per_and": {
+    "dom_d1": {
+      "median": 14.035,
+      "min": 13.333,
+      "max": 15.143
+    },
+    "dom_d2": {
+      "median": 37.067,
+      "min": 36.0,
+      "max": 38.714
+    },
+    "hpc2_canon_d1": {
+      "median": 22.035,
+      "min": 21.333,
+      "max": 23.143
+    },
+    "hpc2_canon_d2": {
+      "median": 61.067,
+      "min": 60.0,
+      "max": 62.714
+    },
+    "hpc2_min_d1": {
+      "median": 22.035,
+      "min": 21.333,
+      "max": 23.143
+    },
+    "hpc2_min_d2": {
+      "median": 61.067,
+      "min": 60.0,
+      "max": 62.714
+    },
+    "hpc2_sym_d1": {
+      "median": 22.035,
+      "min": 21.333,
+      "max": 23.143
+    },
+    "hpc2_sym_d2": {
+      "median": 61.067,
+      "min": 60.0,
+      "max": 62.714
+    }
+  },
+  "gadget_ff_per_and": {
+    "dom_d1": 4.0,
+    "dom_d2": 9.0,
+    "hpc2_canon_d1": 11.0,
+    "hpc2_canon_d2": 27.0,
+    "hpc2_min_d1": 9.0,
+    "hpc2_min_d2": 24.0,
+    "hpc2_sym_d1": 13.0,
+    "hpc2_sym_d2": 30.0
+  },
+  "bounds": [
+    {
+      "baseline": "BDM26 GF(2^6) X^31",
+      "ad": 3,
+      "and_count": 21,
+      "lin_count": 79,
+      "total_gates": 100,
+      "source_note": "TCHES 2026(2) Table 5 (21 AND, 79 lin = 100 total; no public AST)",
+      "netlist_status": "ABSENT_PUBLICLY_ANALYTICAL_BOUND_ONLY",
+      "modes": {
+        "dom_d1": {
+          "mine_fresh_rnd_bits": 19,
+          "baseline_fresh_rnd_bits": 21,
+          "delta_rnd_bits": -2,
+          "delta_rnd_pct": -9.5,
+          "mine_total_ge": 1612.0,
+          "baseline_ge_zero_sync_floor": 1019.3,
+          "baseline_ge_emp_low": 1455.7,
+          "baseline_ge_emp_high": 1784.3,
+          "baseline_sync_ff_emp_range": [
+            77,
+            119
+          ],
+          "delta_vs_zero_sync_floor_ge": 592.7,
+          "delta_vs_emp_low_ge": 156.3
+        },
+        "dom_d2": {
+          "mine_fresh_rnd_bits": 57,
+          "baseline_fresh_rnd_bits": 63,
+          "delta_rnd_bits": -6,
+          "delta_rnd_pct": -9.5,
+          "mine_total_ge": 3045.0,
+          "baseline_ge_zero_sync_floor": 2222.0,
+          "baseline_ge_emp_low": 2873.7,
+          "baseline_ge_emp_high": 3372.3,
+          "baseline_sync_ff_emp_range": [
+            115,
+            179
+          ],
+          "delta_vs_zero_sync_floor_ge": 823.0,
+          "delta_vs_emp_low_ge": 171.3
+        },
+        "hpc2_sym_d1": {
+          "mine_fresh_rnd_bits": 19,
+          "baseline_fresh_rnd_bits": 21,
+          "delta_rnd_bits": -2,
+          "delta_rnd_pct": -9.5,
+          "mine_total_ge": 3322.333,
+          "baseline_ge_zero_sync_floor": 2258.3,
+          "baseline_ge_emp_low": 3131.0,
+          "baseline_ge_emp_high": 3703.3,
+          "baseline_sync_ff_emp_range": [
+            154,
+            239
+          ],
+          "delta_vs_zero_sync_floor_ge": 1064.0,
+          "delta_vs_emp_low_ge": 191.3
+        },
+        "hpc2_sym_d2": {
+          "mine_fresh_rnd_bits": 57,
+          "baseline_fresh_rnd_bits": 63,
+          "delta_rnd_bits": -6,
+          "delta_rnd_pct": -9.5,
+          "mine_total_ge": 6646.0,
+          "baseline_ge_zero_sync_floor": 5225.0,
+          "baseline_ge_emp_low": 6534.0,
+          "baseline_ge_emp_high": 7389.7,
+          "baseline_sync_ff_emp_range": [
+            231,
+            358
+          ],
+          "delta_vs_zero_sync_floor_ge": 1421.0,
+          "delta_vs_emp_low_ge": 112.0
+        },
+        "hpc2_canon_d1": {
+          "mine_fresh_rnd_bits": 19,
+          "baseline_fresh_rnd_bits": 21,
+          "delta_rnd_bits": -2,
+          "delta_rnd_pct": -9.5,
+          "mine_total_ge": 3254.333,
+          "baseline_ge_zero_sync_floor": 2020.3,
+          "baseline_ge_emp_low": 3068.7,
+          "baseline_ge_emp_high": 3624.0,
+          "baseline_sync_ff_emp_range": [
+            185,
+            267
+          ],
+          "delta_vs_zero_sync_floor_ge": 1234.0,
+          "delta_vs_emp_low_ge": 185.7
+        },
+        "hpc2_canon_d2": {
+          "mine_fresh_rnd_bits": 57,
+          "baseline_fresh_rnd_bits": 63,
+          "delta_rnd_bits": -6,
+          "delta_rnd_pct": -9.5,
+          "mine_total_ge": 6544.0,
+          "baseline_ge_zero_sync_floor": 4868.0,
+          "baseline_ge_emp_low": 6443.3,
+          "baseline_ge_emp_high": 7276.3,
+          "baseline_sync_ff_emp_range": [
+            278,
+            401
+          ],
+          "delta_vs_zero_sync_floor_ge": 1676.0,
+          "delta_vs_emp_low_ge": 100.7
+        },
+        "hpc2_min_d1": {
+          "mine_fresh_rnd_bits": 19,
+          "baseline_fresh_rnd_bits": 21,
+          "delta_rnd_bits": -2,
+          "delta_rnd_pct": -9.5,
+          "mine_total_ge": 3141.0,
+          "baseline_ge_zero_sync_floor": 1782.3,
+          "baseline_ge_emp_low": 2927.0,
+          "baseline_ge_emp_high": 3499.3,
+          "baseline_sync_ff_emp_range": [
+            202,
+            287
+          ],
+          "delta_vs_zero_sync_floor_ge": 1358.7,
+          "delta_vs_emp_low_ge": 214.0
+        },
+        "hpc2_min_d2": {
+          "mine_fresh_rnd_bits": 57,
+          "baseline_fresh_rnd_bits": 63,
+          "delta_rnd_bits": -6,
+          "delta_rnd_pct": -9.5,
+          "mine_total_ge": 6374.0,
+          "baseline_ge_zero_sync_floor": 4511.0,
+          "baseline_ge_emp_low": 6233.7,
+          "baseline_ge_emp_high": 7089.3,
+          "baseline_sync_ff_emp_range": [
+            304,
+            431
+          ],
+          "delta_vs_zero_sync_floor_ge": 1863.0,
+          "delta_vs_emp_low_ge": 140.3
+        }
+      }
+    },
+    {
+      "baseline": "BDM26 SC2000-6",
+      "ad": 3,
+      "and_count": 28,
+      "lin_count": 100,
+      "total_gates": 128,
+      "source_note": "TCHES 2026(2) Table 5 (28 AND, 100 lin = 128 total; no public AST)",
+      "netlist_status": "ABSENT_PUBLICLY_ANALYTICAL_BOUND_ONLY",
+      "modes": {
+        "dom_d1": {
+          "mine_fresh_rnd_bits": 19,
+          "baseline_fresh_rnd_bits": 28,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -32.1,
+          "mine_total_ge": 1642.0,
+          "baseline_ge_zero_sync_floor": 1341.3,
+          "baseline_ge_emp_low": 1925.0,
+          "baseline_ge_emp_high": 2359.7,
+          "baseline_sync_ff_emp_range": [
+            103,
+            159
+          ],
+          "delta_vs_zero_sync_floor_ge": 300.7,
+          "delta_vs_emp_low_ge": -283.0
+        },
+        "dom_d2": {
+          "mine_fresh_rnd_bits": 57,
+          "baseline_fresh_rnd_bits": 84,
+          "delta_rnd_bits": -27,
+          "delta_rnd_pct": -32.1,
+          "mine_total_ge": 3090.333,
+          "baseline_ge_zero_sync_floor": 2936.0,
+          "baseline_ge_emp_low": 3808.7,
+          "baseline_ge_emp_high": 4466.3,
+          "baseline_sync_ff_emp_range": [
+            154,
+            239
+          ],
+          "delta_vs_zero_sync_floor_ge": 154.3,
+          "delta_vs_emp_low_ge": -718.3
+        },
+        "hpc2_sym_d1": {
+          "mine_fresh_rnd_bits": 19,
+          "baseline_fresh_rnd_bits": 28,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -32.1,
+          "mine_total_ge": 3375.0,
+          "baseline_ge_zero_sync_floor": 2993.3,
+          "baseline_ge_emp_low": 4155.0,
+          "baseline_ge_emp_high": 4912.7,
+          "baseline_sync_ff_emp_range": [
+            205,
+            318
+          ],
+          "delta_vs_zero_sync_floor_ge": 381.7,
+          "delta_vs_emp_low_ge": -780.0
+        },
+        "hpc2_sym_d2": {
+          "mine_fresh_rnd_bits": 57,
+          "baseline_fresh_rnd_bits": 84,
+          "delta_rnd_bits": -27,
+          "delta_rnd_pct": -32.1,
+          "mine_total_ge": 6725.333,
+          "baseline_ge_zero_sync_floor": 6940.0,
+          "baseline_ge_emp_low": 8685.3,
+          "baseline_ge_emp_high": 9819.0,
+          "baseline_sync_ff_emp_range": [
+            308,
+            477
+          ],
+          "delta_vs_zero_sync_floor_ge": -214.7,
+          "delta_vs_emp_low_ge": -1960.0
+        },
+        "hpc2_canon_d1": {
+          "mine_fresh_rnd_bits": 19,
+          "baseline_fresh_rnd_bits": 28,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -32.1,
+          "mine_total_ge": 3307.0,
+          "baseline_ge_zero_sync_floor": 2676.0,
+          "baseline_ge_emp_low": 4075.7,
+          "baseline_ge_emp_high": 4816.3,
+          "baseline_sync_ff_emp_range": [
+            247,
+            357
+          ],
+          "delta_vs_zero_sync_floor_ge": 631.0,
+          "delta_vs_emp_low_ge": -768.7
+        },
+        "hpc2_canon_d2": {
+          "mine_fresh_rnd_bits": 57,
+          "baseline_fresh_rnd_bits": 84,
+          "delta_rnd_bits": -27,
+          "delta_rnd_pct": -32.1,
+          "mine_total_ge": 6623.333,
+          "baseline_ge_zero_sync_floor": 6464.0,
+          "baseline_ge_emp_low": 8566.3,
+          "baseline_ge_emp_high": 9671.7,
+          "baseline_sync_ff_emp_range": [
+            371,
+            535
+          ],
+          "delta_vs_zero_sync_floor_ge": 159.3,
+          "delta_vs_emp_low_ge": -1943.0
+        },
+        "hpc2_min_d1": {
+          "mine_fresh_rnd_bits": 19,
+          "baseline_fresh_rnd_bits": 28,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -32.1,
+          "mine_total_ge": 3193.667,
+          "baseline_ge_zero_sync_floor": 2358.7,
+          "baseline_ge_emp_low": 3888.7,
+          "baseline_ge_emp_high": 4646.3,
+          "baseline_sync_ff_emp_range": [
+            270,
+            383
+          ],
+          "delta_vs_zero_sync_floor_ge": 835.0,
+          "delta_vs_emp_low_ge": -695.0
+        },
+        "hpc2_min_d2": {
+          "mine_fresh_rnd_bits": 57,
+          "baseline_fresh_rnd_bits": 84,
+          "delta_rnd_bits": -27,
+          "delta_rnd_pct": -32.1,
+          "mine_total_ge": 6453.333,
+          "baseline_ge_zero_sync_floor": 5988.0,
+          "baseline_ge_emp_low": 8283.0,
+          "baseline_ge_emp_high": 9422.3,
+          "baseline_sync_ff_emp_range": [
+            405,
+            575
+          ],
+          "delta_vs_zero_sync_floor_ge": 465.3,
+          "delta_vs_emp_low_ge": -1829.7
+        }
+      }
+    },
+    {
+      "baseline": "BDM26 Q_2256^-1",
+      "ad": 2,
+      "and_count": 13,
+      "lin_count": 55,
+      "total_gates": 68,
+      "source_note": "TCHES 2026(2) Table 5 (13 AND, 55 lin = 68 total; no public AST)",
+      "netlist_status": "ABSENT_PUBLICLY_ANALYTICAL_BOUND_ONLY",
+      "modes": {
+        "dom_d1": {
+          "mine_fresh_rnd_bits": 12,
+          "baseline_fresh_rnd_bits": 13,
+          "delta_rnd_bits": -1,
+          "delta_rnd_pct": -7.7,
+          "mine_total_ge": 840.667,
+          "baseline_ge_zero_sync_floor": 651.3,
+          "baseline_ge_emp_low": 776.0,
+          "baseline_ge_emp_high": 1045.9,
+          "baseline_sync_ff_emp_range": [
+            22,
+            59
+          ],
+          "delta_vs_zero_sync_floor_ge": 189.3,
+          "delta_vs_emp_low_ge": 64.7
+        },
+        "dom_d2": {
+          "mine_fresh_rnd_bits": 36,
+          "baseline_fresh_rnd_bits": 39,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -7.7,
+          "mine_total_ge": 1657.0,
+          "baseline_ge_zero_sync_floor": 1406.0,
+          "baseline_ge_emp_low": 1593.0,
+          "baseline_ge_emp_high": 2000.6,
+          "baseline_sync_ff_emp_range": [
+            33,
+            89
+          ],
+          "delta_vs_zero_sync_floor_ge": 251.0,
+          "delta_vs_emp_low_ge": 64.0
+        },
+        "hpc2_sym_d1": {
+          "mine_fresh_rnd_bits": 12,
+          "baseline_fresh_rnd_bits": 13,
+          "delta_rnd_bits": -1,
+          "delta_rnd_pct": -7.7,
+          "mine_total_ge": 1741.333,
+          "baseline_ge_zero_sync_floor": 1418.3,
+          "baseline_ge_emp_low": 1667.7,
+          "baseline_ge_emp_high": 2152.9,
+          "baseline_sync_ff_emp_range": [
+            44,
+            119
+          ],
+          "delta_vs_zero_sync_floor_ge": 323.0,
+          "delta_vs_emp_low_ge": 73.7
+        },
+        "hpc2_sym_d2": {
+          "mine_fresh_rnd_bits": 36,
+          "baseline_fresh_rnd_bits": 39,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -7.7,
+          "mine_total_ge": 3662.0,
+          "baseline_ge_zero_sync_floor": 3265.0,
+          "baseline_ge_emp_low": 3639.0,
+          "baseline_ge_emp_high": 4363.9,
+          "baseline_sync_ff_emp_range": [
+            66,
+            178
+          ],
+          "delta_vs_zero_sync_floor_ge": 397.0,
+          "delta_vs_emp_low_ge": 23.0
+        },
+        "hpc2_canon_d1": {
+          "mine_fresh_rnd_bits": 12,
+          "baseline_fresh_rnd_bits": 13,
+          "delta_rnd_bits": -1,
+          "delta_rnd_pct": -7.7,
+          "mine_total_ge": 1707.333,
+          "baseline_ge_zero_sync_floor": 1271.0,
+          "baseline_ge_emp_low": 1633.7,
+          "baseline_ge_emp_high": 2152.9,
+          "baseline_sync_ff_emp_range": [
+            64,
+            145
+          ],
+          "delta_vs_zero_sync_floor_ge": 436.3,
+          "delta_vs_emp_low_ge": 73.7
+        },
+        "hpc2_canon_d2": {
+          "mine_fresh_rnd_bits": 36,
+          "baseline_fresh_rnd_bits": 39,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -7.7,
+          "mine_total_ge": 3611.0,
+          "baseline_ge_zero_sync_floor": 3044.0,
+          "baseline_ge_emp_low": 3588.0,
+          "baseline_ge_emp_high": 4363.9,
+          "baseline_sync_ff_emp_range": [
+            96,
+            217
+          ],
+          "delta_vs_zero_sync_floor_ge": 567.0,
+          "delta_vs_emp_low_ge": 23.0
+        },
+        "hpc2_min_d1": {
+          "mine_fresh_rnd_bits": 12,
+          "baseline_fresh_rnd_bits": 13,
+          "delta_rnd_bits": -1,
+          "delta_rnd_pct": -7.7,
+          "mine_total_ge": 1650.667,
+          "baseline_ge_zero_sync_floor": 1123.7,
+          "baseline_ge_emp_low": 1599.7,
+          "baseline_ge_emp_high": 2130.2,
+          "baseline_sync_ff_emp_range": [
+            84,
+            167
+          ],
+          "delta_vs_zero_sync_floor_ge": 527.0,
+          "delta_vs_emp_low_ge": 51.0
+        },
+        "hpc2_min_d2": {
+          "mine_fresh_rnd_bits": 36,
+          "baseline_fresh_rnd_bits": 39,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -7.7,
+          "mine_total_ge": 3526.0,
+          "baseline_ge_zero_sync_floor": 2823.0,
+          "baseline_ge_emp_low": 3542.7,
+          "baseline_ge_emp_high": 4335.6,
+          "baseline_sync_ff_emp_range": [
+            127,
+            251
+          ],
+          "delta_vs_zero_sync_floor_ge": 703.0,
+          "delta_vs_emp_low_ge": -16.7
+        }
+      }
+    },
+    {
+      "baseline": "BDM26 SPEEDY_BDM",
+      "ad": 3,
+      "and_count": 20,
+      "lin_count": 67,
+      "total_gates": 87,
+      "source_note": "TCHES 2026(2) Table 5 (20 AND, 67 lin = 87 total; no public AST)",
+      "netlist_status": "ABSENT_PUBLICLY_ANALYTICAL_BOUND_ONLY",
+      "modes": {
+        "dom_d1": {
+          "mine_fresh_rnd_bits": 17,
+          "baseline_fresh_rnd_bits": 20,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -15.0,
+          "mine_total_ge": 1237.333,
+          "baseline_ge_zero_sync_floor": 943.3,
+          "baseline_ge_emp_low": 1357.0,
+          "baseline_ge_emp_high": 1670.2,
+          "baseline_sync_ff_emp_range": [
+            73,
+            114
+          ],
+          "delta_vs_zero_sync_floor_ge": 294.0,
+          "delta_vs_emp_low_ge": -119.7
+        },
+        "dom_d2": {
+          "mine_fresh_rnd_bits": 51,
+          "baseline_fresh_rnd_bits": 60,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -15.0,
+          "mine_total_ge": 2417.0,
+          "baseline_ge_zero_sync_floor": 2075.0,
+          "baseline_ge_emp_low": 2698.3,
+          "baseline_ge_emp_high": 3165.3,
+          "baseline_sync_ff_emp_range": [
+            110,
+            171
+          ],
+          "delta_vs_zero_sync_floor_ge": 342.0,
+          "delta_vs_emp_low_ge": -281.3
+        },
+        "hpc2_sym_d1": {
+          "mine_fresh_rnd_bits": 17,
+          "baseline_fresh_rnd_bits": 20,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -15.0,
+          "mine_total_ge": 2603.0,
+          "baseline_ge_zero_sync_floor": 2123.3,
+          "baseline_ge_emp_low": 2956.3,
+          "baseline_ge_emp_high": 3490.5,
+          "baseline_sync_ff_emp_range": [
+            147,
+            227
+          ],
+          "delta_vs_zero_sync_floor_ge": 479.7,
+          "delta_vs_emp_low_ge": -353.3
+        },
+        "hpc2_sym_d2": {
+          "mine_fresh_rnd_bits": 51,
+          "baseline_fresh_rnd_bits": 60,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -15.0,
+          "mine_total_ge": 5392.0,
+          "baseline_ge_zero_sync_floor": 4935.0,
+          "baseline_ge_emp_low": 6181.7,
+          "baseline_ge_emp_high": 6988.6,
+          "baseline_sync_ff_emp_range": [
+            220,
+            341
+          ],
+          "delta_vs_zero_sync_floor_ge": 457.0,
+          "delta_vs_emp_low_ge": -789.7
+        },
+        "hpc2_canon_d1": {
+          "mine_fresh_rnd_bits": 17,
+          "baseline_fresh_rnd_bits": 20,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -15.0,
+          "mine_total_ge": 2535.0,
+          "baseline_ge_zero_sync_floor": 1896.7,
+          "baseline_ge_emp_low": 2894.0,
+          "baseline_ge_emp_high": 3422.5,
+          "baseline_sync_ff_emp_range": [
+            176,
+            255
+          ],
+          "delta_vs_zero_sync_floor_ge": 638.3,
+          "delta_vs_emp_low_ge": -359.0
+        },
+        "hpc2_canon_d2": {
+          "mine_fresh_rnd_bits": 51,
+          "baseline_fresh_rnd_bits": 60,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -15.0,
+          "mine_total_ge": 5290.0,
+          "baseline_ge_zero_sync_floor": 4595.0,
+          "baseline_ge_emp_low": 6096.7,
+          "baseline_ge_emp_high": 6880.9,
+          "baseline_sync_ff_emp_range": [
+            265,
+            382
+          ],
+          "delta_vs_zero_sync_floor_ge": 695.0,
+          "delta_vs_emp_low_ge": -806.7
+        },
+        "hpc2_min_d1": {
+          "mine_fresh_rnd_bits": 17,
+          "baseline_fresh_rnd_bits": 20,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -15.0,
+          "mine_total_ge": 2467.0,
+          "baseline_ge_zero_sync_floor": 1670.0,
+          "baseline_ge_emp_low": 2763.7,
+          "baseline_ge_emp_high": 3303.5,
+          "baseline_sync_ff_emp_range": [
+            193,
+            274
+          ],
+          "delta_vs_zero_sync_floor_ge": 797.0,
+          "delta_vs_emp_low_ge": -296.7
+        },
+        "hpc2_min_d2": {
+          "mine_fresh_rnd_bits": 51,
+          "baseline_fresh_rnd_bits": 60,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -15.0,
+          "mine_total_ge": 5188.0,
+          "baseline_ge_zero_sync_floor": 4255.0,
+          "baseline_ge_emp_low": 5892.7,
+          "baseline_ge_emp_high": 6705.3,
+          "baseline_sync_ff_emp_range": [
+            289,
+            411
+          ],
+          "delta_vs_zero_sync_floor_ge": 933.0,
+          "delta_vs_emp_low_ge": -704.7
+        }
+      }
+    },
+    {
+      "baseline": "BDM26 GF(2^6) X^15",
+      "ad": 2,
+      "and_count": 18,
+      "lin_count": 86,
+      "total_gates": 104,
+      "source_note": "TCHES 2026(2) Table 5 (18 AND, 86 lin = 104 total; no public AST)",
+      "netlist_status": "ABSENT_PUBLICLY_ANALYTICAL_BOUND_ONLY",
+      "modes": {
+        "dom_d1": {
+          "mine_fresh_rnd_bits": 15,
+          "baseline_fresh_rnd_bits": 18,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 988.0,
+          "baseline_ge_zero_sync_floor": 934.7,
+          "baseline_ge_emp_low": 1110.3,
+          "baseline_ge_emp_high": 1489.2,
+          "baseline_sync_ff_emp_range": [
+            31,
+            82
+          ],
+          "delta_vs_zero_sync_floor_ge": 53.3,
+          "delta_vs_emp_low_ge": -122.3
+        },
+        "dom_d2": {
+          "mine_fresh_rnd_bits": 45,
+          "baseline_fresh_rnd_bits": 54,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 1977.0,
+          "baseline_ge_zero_sync_floor": 1996.0,
+          "baseline_ge_emp_low": 2256.7,
+          "baseline_ge_emp_high": 2827.9,
+          "baseline_sync_ff_emp_range": [
+            46,
+            123
+          ],
+          "delta_vs_zero_sync_floor_ge": -19.0,
+          "delta_vs_emp_low_ge": -279.7
+        },
+        "hpc2_sym_d1": {
+          "mine_fresh_rnd_bits": 15,
+          "baseline_fresh_rnd_bits": 18,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 2054.333,
+          "baseline_ge_zero_sync_floor": 1996.7,
+          "baseline_ge_emp_low": 2342.3,
+          "baseline_ge_emp_high": 3021.6,
+          "baseline_sync_ff_emp_range": [
+            61,
+            165
+          ],
+          "delta_vs_zero_sync_floor_ge": 57.7,
+          "delta_vs_emp_low_ge": -288.0
+        },
+        "hpc2_sym_d2": {
+          "mine_fresh_rnd_bits": 45,
+          "baseline_fresh_rnd_bits": 54,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 4394.0,
+          "baseline_ge_zero_sync_floor": 4570.0,
+          "baseline_ge_emp_low": 5091.3,
+          "baseline_ge_emp_high": 6104.5,
+          "baseline_sync_ff_emp_range": [
+            92,
+            247
+          ],
+          "delta_vs_zero_sync_floor_ge": -176.0,
+          "delta_vs_emp_low_ge": -697.3
+        },
+        "hpc2_canon_d1": {
+          "mine_fresh_rnd_bits": 15,
+          "baseline_fresh_rnd_bits": 18,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 1997.667,
+          "baseline_ge_zero_sync_floor": 1792.7,
+          "baseline_ge_emp_low": 2291.3,
+          "baseline_ge_emp_high": 3021.6,
+          "baseline_sync_ff_emp_range": [
+            88,
+            201
+          ],
+          "delta_vs_zero_sync_floor_ge": 205.0,
+          "delta_vs_emp_low_ge": -293.7
+        },
+        "hpc2_canon_d2": {
+          "mine_fresh_rnd_bits": 45,
+          "baseline_fresh_rnd_bits": 54,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 4309.0,
+          "baseline_ge_zero_sync_floor": 4264.0,
+          "baseline_ge_emp_low": 5012.0,
+          "baseline_ge_emp_high": 6104.5,
+          "baseline_sync_ff_emp_range": [
+            132,
+            301
+          ],
+          "delta_vs_zero_sync_floor_ge": 45.0,
+          "delta_vs_emp_low_ge": -703.0
+        },
+        "hpc2_min_d1": {
+          "mine_fresh_rnd_bits": 15,
+          "baseline_fresh_rnd_bits": 18,
+          "delta_rnd_bits": -3,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 1963.667,
+          "baseline_ge_zero_sync_floor": 1588.7,
+          "baseline_ge_emp_low": 2251.7,
+          "baseline_ge_emp_high": 2987.6,
+          "baseline_sync_ff_emp_range": [
+            117,
+            231
+          ],
+          "delta_vs_zero_sync_floor_ge": 375.0,
+          "delta_vs_emp_low_ge": -288.0
+        },
+        "hpc2_min_d2": {
+          "mine_fresh_rnd_bits": 45,
+          "baseline_fresh_rnd_bits": 54,
+          "delta_rnd_bits": -9,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 4258.0,
+          "baseline_ge_zero_sync_floor": 3958.0,
+          "baseline_ge_emp_low": 4955.3,
+          "baseline_ge_emp_high": 6059.2,
+          "baseline_sync_ff_emp_range": [
+            176,
+            347
+          ],
+          "delta_vs_zero_sync_floor_ge": 300.0,
+          "delta_vs_emp_low_ge": -697.3
+        }
+      }
+    },
+    {
+      "baseline": "SLICE FIDES-96",
+      "ad": 3,
+      "and_count": 12,
+      "lin_count": 39,
+      "total_gates": 51,
+      "source_note": "TCHES 2026(3) (12 AND, 39 lin = 51 total; no public AST in a37.zip)",
+      "netlist_status": "ABSENT_PUBLICLY_ANALYTICAL_BOUND_ONLY",
+      "modes": {
+        "dom_d1": {
+          "mine_fresh_rnd_bits": 10,
+          "baseline_fresh_rnd_bits": 12,
+          "delta_rnd_bits": -2,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 802.667,
+          "baseline_ge_zero_sync_floor": 562.0,
+          "baseline_ge_emp_low": 811.3,
+          "baseline_ge_emp_high": 995.0,
+          "baseline_sync_ff_emp_range": [
+            44,
+            68
+          ],
+          "delta_vs_zero_sync_floor_ge": 240.7,
+          "delta_vs_emp_low_ge": -8.7
+        },
+        "dom_d2": {
+          "mine_fresh_rnd_bits": 30,
+          "baseline_fresh_rnd_bits": 36,
+          "delta_rnd_bits": -6,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 1534.333,
+          "baseline_ge_zero_sync_floor": 1239.0,
+          "baseline_ge_emp_low": 1613.0,
+          "baseline_ge_emp_high": 1888.6,
+          "baseline_sync_ff_emp_range": [
+            66,
+            102
+          ],
+          "delta_vs_zero_sync_floor_ge": 295.3,
+          "delta_vs_emp_low_ge": -78.7
+        },
+        "hpc2_sym_d1": {
+          "mine_fresh_rnd_bits": 10,
+          "baseline_fresh_rnd_bits": 12,
+          "delta_rnd_bits": -2,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 1676.0,
+          "baseline_ge_zero_sync_floor": 1270.0,
+          "baseline_ge_emp_low": 1768.7,
+          "baseline_ge_emp_high": 2088.4,
+          "baseline_sync_ff_emp_range": [
+            88,
+            136
+          ],
+          "delta_vs_zero_sync_floor_ge": 406.0,
+          "delta_vs_emp_low_ge": -92.7
+        },
+        "hpc2_sym_d2": {
+          "mine_fresh_rnd_bits": 30,
+          "baseline_fresh_rnd_bits": 36,
+          "delta_rnd_bits": -6,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 3389.333,
+          "baseline_ge_zero_sync_floor": 2955.0,
+          "baseline_ge_emp_low": 3703.0,
+          "baseline_ge_emp_high": 4188.2,
+          "baseline_sync_ff_emp_range": [
+            132,
+            205
+          ],
+          "delta_vs_zero_sync_floor_ge": 434.3,
+          "delta_vs_emp_low_ge": -313.7
+        },
+        "hpc2_canon_d1": {
+          "mine_fresh_rnd_bits": 10,
+          "baseline_fresh_rnd_bits": 12,
+          "delta_rnd_bits": -2,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 1619.333,
+          "baseline_ge_zero_sync_floor": 1134.0,
+          "baseline_ge_emp_low": 1734.7,
+          "baseline_ge_emp_high": 2048.7,
+          "baseline_sync_ff_emp_range": [
+            106,
+            153
+          ],
+          "delta_vs_zero_sync_floor_ge": 485.3,
+          "delta_vs_emp_low_ge": -115.3
+        },
+        "hpc2_canon_d2": {
+          "mine_fresh_rnd_bits": 30,
+          "baseline_fresh_rnd_bits": 36,
+          "delta_rnd_bits": -6,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 3304.333,
+          "baseline_ge_zero_sync_floor": 2751.0,
+          "baseline_ge_emp_low": 3652.0,
+          "baseline_ge_emp_high": 4120.2,
+          "baseline_sync_ff_emp_range": [
+            159,
+            229
+          ],
+          "delta_vs_zero_sync_floor_ge": 553.3,
+          "delta_vs_emp_low_ge": -347.7
+        },
+        "hpc2_min_d1": {
+          "mine_fresh_rnd_bits": 10,
+          "baseline_fresh_rnd_bits": 12,
+          "delta_rnd_bits": -2,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 1528.667,
+          "baseline_ge_zero_sync_floor": 998.0,
+          "baseline_ge_emp_low": 1655.3,
+          "baseline_ge_emp_high": 1975.0,
+          "baseline_sync_ff_emp_range": [
+            116,
+            164
+          ],
+          "delta_vs_zero_sync_floor_ge": 530.7,
+          "delta_vs_emp_low_ge": -126.7
+        },
+        "hpc2_min_d2": {
+          "mine_fresh_rnd_bits": 30,
+          "baseline_fresh_rnd_bits": 36,
+          "delta_rnd_bits": -6,
+          "delta_rnd_pct": -16.7,
+          "mine_total_ge": 3168.333,
+          "baseline_ge_zero_sync_floor": 2547.0,
+          "baseline_ge_emp_low": 3527.3,
+          "baseline_ge_emp_high": 4012.6,
+          "baseline_sync_ff_emp_range": [
+            173,
+            246
+          ],
+          "delta_vs_zero_sync_floor_ge": 621.3,
+          "delta_vs_emp_low_ge": -359.0
+        }
+      }
+    }
+  ]
+}

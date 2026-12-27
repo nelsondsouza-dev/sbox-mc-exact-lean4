@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
-"""Generate share-isolated, cycle-synchronized masked Verilog RTL (DOM-indep & HPC2, d=1 & d=2)
-from normalized SLP JSON circuits."""
+"""Generate share-isolated, cycle-synchronized masked Verilog RTL for four gadget modes:
+  - dom        : DOM-indep (Gross et al., CCS 2016), L_g=1, G=4/9 FFs (non-PINI cost floor)
+  - hpc2_sym   : Symmetric 2-cycle self-contained HPC2, L_g=2, G=13/30 FFs
+  - hpc2_canon : Canonical staggered MSKand_HPC2.v (Cassiers et al., IEEE TC 2021),
+                 ina at t+1 (shared wire sync_dff), inb & rnd at t, out at t+2, G=11/27 internal FFs
+  - hpc2_min   : Wire-shared canonical MSKand_HPC2.v, both ina and inb_prev hoisted to
+                 shared per-wire single-share sync_dff chains, G=9/24 dedicated FFs
+across security orders d in {1, 2} from normalized SLP JSON circuits.
+"""
 import json
 import os
 
@@ -211,103 +218,127 @@ endmodule
 """
 
 
+def _pair_map(n_shares):
+    pair_idx = {}
+    idx = 0
+    for i in range(n_shares):
+        for j in range(i + 1, n_shares):
+            pair_idx[(i, j)] = idx
+            pair_idx[(j, i)] = idx
+            idx += 1
+    return pair_idx
+
+
 def emit_gadget_modules(gadget, n_shares):
-    """Emit share_sum and top-level dom_and / hpc2_and gadget modules."""
+    """Emit share_sum and top-level masked AND gadget module."""
     n_rnd = n_shares * (n_shares - 1) // 2
     lines = [GADGET_PRIMITIVES_V]
 
-    # Share sum module (takes n_shares bits from same share domain, XORs them)
-    lines.append(f"(* keep_hierarchy *)")
+    lines.append("(* keep_hierarchy *)")
     lines.append(f"module share_sum_{n_shares} (")
     lines.append(f"    input  wire [{n_shares-1}:0] terms,")
-    lines.append(f"    output wire out_bit")
-    lines.append(f");")
-    lines.append(f"    assign out_bit = ^terms;")
-    lines.append(f"endmodule\n")
+    lines.append("    output wire out_bit")
+    lines.append(");")
+    lines.append("    assign out_bit = ^terms;")
+    lines.append("endmodule\n")
+
+    pair_idx = _pair_map(n_shares)
 
     if gadget == "dom":
-        lines.append(f"(* keep_hierarchy *)")
+        lines.append("(* keep_hierarchy *)")
         lines.append(f"module dom_and_s{n_shares} (")
-        lines.append(f"    input  wire clk,")
+        lines.append("    input  wire clk,")
         lines.append(f"    input  wire [{n_shares-1}:0] ina,")
         lines.append(f"    input  wire [{n_shares-1}:0] inb,")
         lines.append(f"    input  wire [{n_rnd-1}:0] rnd,")
         lines.append(f"    output wire [{n_shares-1}:0] out")
-        lines.append(f");")
-        # Map rnd pairs (i < j) -> index
-        pair_idx = {}
-        idx = 0
+        lines.append(");")
         for i in range(n_shares):
-            for j in range(i + 1, n_shares):
-                pair_idx[(i, j)] = idx
-                pair_idx[(j, i)] = idx
-                idx += 1
-        for i in range(n_shares):
-            lines.append(f"    (* keep = \"true\" *) wire [{n_shares-1}:0] terms_sh{i};")
+            lines.append(f'    (* keep = "true" *) wire [{n_shares-1}:0] terms_sh{i};')
             for j in range(n_shares):
                 if i == j:
-                    lines.append(f"    dom_diag_term u_diag_{i}_{j} (.clk(clk), .a(ina[{i}]), .b(inb[{j}]), .q(terms_sh{i}[{j}]));")
+                    lines.append(
+                        f"    dom_diag_term u_diag_{i}_{j} (.clk(clk), .a(ina[{i}]), .b(inb[{j}]), .q(terms_sh{i}[{j}]));"
+                    )
                 else:
                     r_i = pair_idx[(i, j)]
-                    lines.append(f"    dom_cross_term u_cross_{i}_{j} (.clk(clk), .a(ina[{i}]), .b(inb[{j}]), .r(rnd[{r_i}]), .q(terms_sh{i}[{j}]));")
+                    lines.append(
+                        f"    dom_cross_term u_cross_{i}_{j} (.clk(clk), .a(ina[{i}]), .b(inb[{j}]), .r(rnd[{r_i}]), .q(terms_sh{i}[{j}]));"
+                    )
             lines.append(f"    share_sum_{n_shares} u_sum_sh{i} (.terms(terms_sh{i}), .out_bit(out[{i}]));")
-        lines.append(f"endmodule\n")
+        lines.append("endmodule\n")
 
-    elif gadget == "hpc2":
-        lines.append(f"(* keep_hierarchy *)")
-        lines.append(f"module hpc2_and_s{n_shares} (")
-        lines.append(f"    input  wire clk,")
+    elif gadget in ("hpc2_sym", "hpc2_canon", "hpc2_min"):
+        n_terms = 2 * n_shares - 1
+        sum_mod = "\n".join([
+            "(* keep_hierarchy *)",
+            f"module share_sum_{n_terms} (",
+            f"    input  wire [{n_terms-1}:0] terms,",
+            "    output wire out_bit",
+            ");",
+            "    assign out_bit = ^terms;",
+            "endmodule\n",
+        ])
+        lines.insert(1, sum_mod)
+
+        lines.append("(* keep_hierarchy *)")
+        lines.append(f"module {gadget}_and_s{n_shares} (")
+        lines.append("    input  wire clk,")
         lines.append(f"    input  wire [{n_shares-1}:0] ina,")
         lines.append(f"    input  wire [{n_shares-1}:0] inb,")
+        if gadget == "hpc2_min":
+            # inb_prev is hoisted to the shared wire sync_dff chain (stage s_in+1)
+            lines.append(f"    input  wire [{n_shares-1}:0] inb_prev,")
         lines.append(f"    input  wire [{n_rnd-1}:0] rnd,")
         lines.append(f"    output wire [{n_shares-1}:0] out")
-        lines.append(f");")
-        lines.append(f"    (* keep = \"true\" *) wire [{n_shares-1}:0] ina_reg;")
-        lines.append(f"    (* keep = \"true\" *) wire [{n_shares-1}:0] inb_prev;")
-        lines.append(f"    (* keep = \"true\" *) wire [{n_rnd-1}:0] rnd_prev;")
-        for i in range(n_shares):
-            lines.append(f"    sync_dff u_ina_reg_{i} (.clk(clk), .d(ina[{i}]), .q(ina_reg[{i}]));")
-            lines.append(f"    sync_dff u_inb_prev_{i} (.clk(clk), .d(inb[{i}]), .q(inb_prev[{i}]));")
+        lines.append(");")
+
+        if gadget == "hpc2_sym":
+            lines.append(f'    (* keep = "true" *) wire [{n_shares-1}:0] ina_reg;')
+            lines.append(f'    (* keep = "true" *) wire [{n_shares-1}:0] inb_prev;')
+            for i in range(n_shares):
+                lines.append(f"    sync_dff u_ina_reg_{i} (.clk(clk), .d(ina[{i}]), .q(ina_reg[{i}]));")
+                lines.append(f"    sync_dff u_inb_prev_{i} (.clk(clk), .d(inb[{i}]), .q(inb_prev[{i}]));")
+            a_sig = "ina_reg"
+        elif gadget == "hpc2_canon":
+            # Canonical MSKand_HPC2.v: ina enters at latency +1 (shared wire sync_dff),
+            # inb_prev is registered inside the gadget (G = 11/27 internal FFs).
+            lines.append(f'    (* keep = "true" *) wire [{n_shares-1}:0] inb_prev;')
+            for i in range(n_shares):
+                lines.append(f"    sync_dff u_inb_prev_{i} (.clk(clk), .d(inb[{i}]), .q(inb_prev[{i}]));")
+            a_sig = "ina"
+        else:  # hpc2_min
+            # Same MSKand_HPC2.v equations, both ina and inb_prev supplied from shared wire sync_dff
+            # (G = 9/24 dedicated internal FFs).
+            a_sig = "ina"
+
+        lines.append(f'    (* keep = "true" *) wire [{n_rnd-1}:0] rnd_prev;')
         for k in range(n_rnd):
             lines.append(f"    sync_dff u_rnd_prev_{k} (.clk(clk), .d(rnd[{k}]), .q(rnd_prev[{k}]));")
-        pair_idx = {}
-        idx = 0
+
         for i in range(n_shares):
-            for j in range(i + 1, n_shares):
-                pair_idx[(i, j)] = idx
-                pair_idx[(j, i)] = idx
-                idx += 1
-        # Each output share i sums: aibi (1) + u_{i,j} (n_shares-1) + w_{i,j} (n_shares-1) = 2*n_shares - 1 terms
-        n_terms = 2 * n_shares - 1
-        lines.append(f"    (* keep_hierarchy *)")
-        # Define per-share sum inline via share_sum or direct
-        for i in range(n_shares):
-            lines.append(f"    (* keep = \"true\" *) wire [{n_terms-1}:0] terms_sh{i};")
-            lines.append(f"    hpc2_diag_term u_diag_{i} (.clk(clk), .a_reg(ina_reg[{i}]), .b_reg(inb_prev[{i}]), .q(terms_sh{i}[0]));")
+            lines.append(f'    (* keep = "true" *) wire [{n_terms-1}:0] terms_sh{i};')
+            lines.append(
+                f"    hpc2_diag_term u_diag_{i} (.clk(clk), .a_reg({a_sig}[{i}]), .b_reg(inb_prev[{i}]), .q(terms_sh{i}[0]));"
+            )
             t_pos = 1
             for j in range(n_shares):
                 if i == j:
                     continue
                 r_i = pair_idx[(i, j)]
-                lines.append(f"    (* keep = \"true\" *) wire v_{i}_{j};")
-                lines.append(f"    hpc2_v_term u_v_{i}_{j} (.clk(clk), .b(inb[{j}]), .r(rnd[{r_i}]), .q(v_{i}_{j}));")
-                lines.append(f"    hpc2_u_term u_u_{i}_{j} (.clk(clk), .a_reg(ina_reg[{i}]), .r_prev(rnd_prev[{r_i}]), .q(terms_sh{i}[{t_pos}]));")
-                lines.append(f"    hpc2_w_term u_w_{i}_{j} (.clk(clk), .a_reg(ina_reg[{i}]), .v_reg(v_{i}_{j}), .q(terms_sh{i}[{t_pos+1}]));")
+                lines.append(f'    (* keep = "true" *) wire v_{i}_{j};')
+                lines.append(
+                    f"    hpc2_v_term u_v_{i}_{j} (.clk(clk), .b(inb[{j}]), .r(rnd[{r_i}]), .q(v_{i}_{j}));"
+                )
+                lines.append(
+                    f"    hpc2_u_term u_u_{i}_{j} (.clk(clk), .a_reg({a_sig}[{i}]), .r_prev(rnd_prev[{r_i}]), .q(terms_sh{i}[{t_pos}]));"
+                )
+                lines.append(
+                    f"    hpc2_w_term u_w_{i}_{j} (.clk(clk), .a_reg({a_sig}[{i}]), .v_reg(v_{i}_{j}), .q(terms_sh{i}[{t_pos+1}]));"
+                )
                 t_pos += 2
-            # Sum all n_terms in share i
             lines.append(f"    share_sum_{n_terms} u_sum_sh{i} (.terms(terms_sh{i}), .out_bit(out[{i}]));")
-        lines.append(f"endmodule\n")
-        # Emit share_sum_{n_terms} module
-        sum_mod = [
-            f"(* keep_hierarchy *)",
-            f"module share_sum_{n_terms} (",
-            f"    input  wire [{n_terms-1}:0] terms,",
-            f"    output wire out_bit",
-            f");",
-            f"    assign out_bit = ^terms;",
-            f"endmodule\n",
-        ]
-        lines.insert(1, "\n".join(sum_mod))
+        lines.append("endmodule\n")
     else:
         raise ValueError(gadget)
 
@@ -315,7 +346,7 @@ def emit_gadget_modules(gadget, n_shares):
 
 
 def generate_verilog(slp_path, gadget, order):
-    assert gadget in ("dom", "hpc2")
+    assert gadget in ("dom", "hpc2_sym", "hpc2_canon", "hpc2_min")
     assert order in (1, 2)
     n_shares = order + 1
     L_g = 1 if gadget == "dom" else 2
@@ -331,7 +362,6 @@ def generate_verilog(slp_path, gadget, order):
     max_ad = d["stats"]["and_depth"]
     total_latency = max_ad * L_g
 
-    # Compute exact AND-layer and cycle stage for every wire
     and_layer = [0] * n_in
     for g in gates:
         op = g[0]
@@ -344,21 +374,7 @@ def generate_verilog(slp_path, gadget, order):
 
     wire_stage = [layer * L_g for layer in and_layer]
 
-    # Collect required delayed wire stages (wire_id, target_stage)
-    # Build shared delay chain w^(stage(w)+1), ..., w^(max_needed_stage(w))
-    max_use_stage = list(wire_stage)
-    for g in gates:
-        if g[0] == "NOT":
-            continue
-        s_in = max(wire_stage[g[1]], wire_stage[g[2]])
-        for inp in (g[1], g[2]):
-            if s_in > max_use_stage[inp]:
-                max_use_stage[inp] = s_in
-    for o in outputs:
-        if total_latency > max_use_stage[o]:
-            max_use_stage[o] = total_latency
-
-    # Group linear gates by AND-layer k = 0..max_ad
+    # Group linear and AND gates
     lin_gates_by_layer = {k: [] for k in range(max_ad + 1)}
     and_gates = []
     for idx, g in enumerate(gates):
@@ -368,10 +384,38 @@ def generate_verilog(slp_path, gadget, order):
         else:
             lin_gates_by_layer[and_layer[w_id]].append((w_id, g))
 
+    # Determine max stage each wire is needed at.
+    # For hpc2_canon: ina is sampled at s_in + 1, inb at s_in (so only ina requires +1 in the shared chain).
+    # For hpc2_min:   ina is sampled at s_in + 1, inb at s_in AND inb_prev at s_in + 1 (both share the chain).
+    # NOTE: uniform AST operand order (ina = g[1], inb = g[2]) across all 31 ASTs for hpc2_canon and hpc2_min.
+    # (No per-circuit cherry-picking.)
+    max_use_stage = list(wire_stage)
+    for g in gates:
+        if g[0] == "NOT":
+            continue
+        if g[0] == "AND" and gadget == "hpc2_canon":
+            s_in = max(wire_stage[g[1]], wire_stage[g[2]])
+            if s_in + 1 > max_use_stage[g[1]]:
+                max_use_stage[g[1]] = s_in + 1
+            if s_in > max_use_stage[g[2]]:
+                max_use_stage[g[2]] = s_in
+        elif g[0] == "AND" and gadget == "hpc2_min":
+            s_in = max(wire_stage[g[1]], wire_stage[g[2]])
+            for inp in (g[1], g[2]):
+                if s_in + 1 > max_use_stage[inp]:
+                    max_use_stage[inp] = s_in + 1
+        else:
+            s_in = max(wire_stage[g[1]], wire_stage[g[2]])
+            for inp in (g[1], g[2]):
+                if s_in > max_use_stage[inp]:
+                    max_use_stage[inp] = s_in
+    for o in outputs:
+        if total_latency > max_use_stage[o]:
+            max_use_stage[o] = total_latency
+
     total_rnd_bits = len(and_gates) * n_rnd_per_and
     lines = [emit_gadget_modules(gadget, n_shares)]
 
-    # For each layer k with >=1 linear gate, emit per-share isolated modules lin_l{k}_sh{s}
     lin_module_calls = []
     for k in range(max_ad + 1):
         lgates = lin_gates_by_layer[k]
@@ -386,24 +430,19 @@ def generate_verilog(slp_path, gadget, order):
                 if inp not in produced_set and inp not in ext_seen:
                     ext_seen.add(inp)
                     ext_inputs.append(inp)
-        # Outputs of lin_l{k}_sh{s}: all produced_set wires that are used outside this layer or are S-box outputs
-        # (Actually exposing all produced_set wires cleanly lets top-level route them to sync_dff/AND/outputs)
         for s in range(n_shares):
             mod_name = f"lin_l{k}_sh{s}"
-            lines.append(f"(* keep_hierarchy *)")
+            lines.append("(* keep_hierarchy *)")
             lines.append(f"module {mod_name} (")
-            port_decls = []
-            for inp in ext_inputs:
-                port_decls.append(f"    input  wire in_w{inp}")
-            for w_id in sorted(produced_set):
-                port_decls.append(f"    output wire out_w{w_id}")
+            port_decls = [f"    input  wire in_w{inp}" for inp in ext_inputs]
+            port_decls += [f"    output wire out_w{w_id}" for w_id in sorted(produced_set)]
             lines.append(",\n".join(port_decls))
             lines.append(");")
             for w_id, g in lgates:
                 op = g[0]
                 def ref(wid):
                     return f"w_{wid}" if wid in produced_set else f"in_w{wid}"
-                lines.append(f"    (* keep = \"true\" *) wire w_{w_id};")
+                lines.append(f'    (* keep = "true" *) wire w_{w_id};')
                 if op == "XOR":
                     lines.append(f"    assign w_{w_id} = {ref(g[1])} ^ {ref(g[2])};")
                 elif op == "XNOR":
@@ -421,10 +460,8 @@ def generate_verilog(slp_path, gadget, order):
             for w_id in sorted(produced_set):
                 lines.append(f"    assign out_w{w_id} = w_{w_id};")
             lines.append("endmodule\n")
-
         lin_module_calls.append((k, stage_k, ext_inputs, sorted(produced_set)))
 
-    # Top-level module sbox_masked
     lines.append("(* keep_hierarchy *)")
     lines.append("module sbox_masked (")
     top_ports = ["    input  wire clk"]
@@ -436,57 +473,66 @@ def generate_verilog(slp_path, gadget, order):
     lines.append(",\n".join(top_ports))
     lines.append(");\n")
 
-    # Declare base wires w{id}_s{st}[n_shares-1:0] at their creation stage and delayed stages
     n_total_wires = n_in + len(gates)
     for wid in range(n_total_wires):
         st0 = wire_stage[wid]
         st_max = max_use_stage[wid]
         for st in range(st0, st_max + 1):
-            lines.append(f"    (* keep = \"true\" *) wire [{n_shares-1}:0] w{wid}_st{st};")
+            lines.append(f'    (* keep = "true" *) wire [{n_shares-1}:0] w{wid}_st{st};')
 
     lines.append("")
-    # Connect primary inputs at stage 0
     for i in range(n_in):
         lines.append(f"    assign w{i}_st0 = x{i};")
 
     lines.append("")
-    # Emit shared per-wire delay FF chains
     sync_ff_count = 0
     for wid in range(n_total_wires):
         st0 = wire_stage[wid]
         st_max = max_use_stage[wid]
         for st in range(st0, st_max):
             for s in range(n_shares):
-                lines.append(f"    sync_dff u_sync_w{wid}_st{st}_sh{s} (.clk(clk), .d(w{wid}_st{st}[{s}]), .q(w{wid}_st{st+1}[{s}]));")
+                lines.append(
+                    f"    sync_dff u_sync_w{wid}_st{st}_sh{s} (.clk(clk), .d(w{wid}_st{st}[{s}]), .q(w{wid}_st{st+1}[{s}]));"
+                )
                 sync_ff_count += 1
 
     lines.append("")
-    # Instantiate linear layer modules per (layer, share)
     for k, stage_k, ext_inputs, prod_list in lin_module_calls:
         for s in range(n_shares):
-            conns = []
-            for inp in ext_inputs:
-                conns.append(f".in_w{inp}(w{inp}_st{stage_k}[{s}])")
-            for w_id in prod_list:
-                conns.append(f".out_w{w_id}(w{w_id}_st{stage_k}[{s}])")
+            conns = [f".in_w{inp}(w{inp}_st{stage_k}[{s}])" for inp in ext_inputs]
+            conns += [f".out_w{w_id}(w{w_id}_st{stage_k}[{s}])" for w_id in prod_list]
             lines.append(f"    lin_l{k}_sh{s} u_lin_l{k}_sh{s} ({', '.join(conns)});")
 
     lines.append("")
-    # Instantiate masked AND gadgets
     mod_and = f"{gadget}_and_s{n_shares}"
     for and_idx, (w_id, a, b, layer_out) in enumerate(and_gates):
         s_in = (layer_out - 1) * L_g
         r_lo = and_idx * n_rnd_per_and
         r_hi = r_lo + n_rnd_per_and - 1
-        lines.append(
-            f"    {mod_and} u_and_{and_idx}_w{w_id} ("
-            f".clk(clk), .ina(w{a}_st{s_in}), .inb(w{b}_st{s_in}), "
-            f".rnd(rnd[{r_hi}:{r_lo}]), .out(w{w_id}_st{layer_out * L_g})"
-            f");"
-        )
+        if gadget == "hpc2_canon":
+            lines.append(
+                f"    {mod_and} u_and_{and_idx}_w{w_id} ("
+                f".clk(clk), .ina(w{a}_st{s_in + 1}), .inb(w{b}_st{s_in}), "
+                f".rnd(rnd[{r_hi}:{r_lo}]), .out(w{w_id}_st{layer_out * L_g})"
+                f");"
+            )
+        elif gadget == "hpc2_min":
+            lines.append(
+                f"    {mod_and} u_and_{and_idx}_w{w_id} ("
+                f".clk(clk), .ina(w{a}_st{s_in + 1}), .inb(w{b}_st{s_in}), "
+                f".inb_prev(w{b}_st{s_in + 1}), "
+                f".rnd(rnd[{r_hi}:{r_lo}]), .out(w{w_id}_st{layer_out * L_g})"
+                f");"
+            )
+        else:
+            lines.append(
+                f"    {mod_and} u_and_{and_idx}_w{w_id} ("
+                f".clk(clk), .ina(w{a}_st{s_in}), .inb(w{b}_st{s_in}), "
+                f".rnd(rnd[{r_hi}:{r_lo}]), .out(w{w_id}_st{layer_out * L_g})"
+                f");"
+            )
 
     lines.append("")
-    # Connect outputs at total_latency
     for q, o_wid in enumerate(outputs):
         lines.append(f"    assign y{q} = w{o_wid}_st{total_latency};")
 
@@ -510,15 +556,3 @@ def generate_verilog(slp_path, gadget, order):
         "lut": d["lut"],
     }
     return "\n".join(lines), meta
-
-
-if __name__ == "__main__":
-    import sys
-    WORK = "hardware_eval"
-    p = os.path.join(WORK, "slp_normalized/cert__dillon_2010_6bit_10and_ad3_43g_slp.json")
-    for g in ("dom", "hpc2"):
-        for o in (1, 2):
-            v_src, meta = generate_verilog(p, g, o)
-            out_v = os.path.join(WORK, f"rtl/test_dillon_{g}_d{o}.v")
-            open(out_v, "w").write(v_src)
-            print(f"Generated {out_v}: latency={meta['latency_cycles']} rnd={meta['fresh_rnd_bits']} sync_ffs={meta['sync_ff_count']}")

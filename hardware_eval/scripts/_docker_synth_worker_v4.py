@@ -2,7 +2,6 @@
 import json, os, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 
-WORK = "/work"
 TAGS = json.load(open("/work/synth/_tags.json"))
 
 def run_one(tag):
@@ -28,12 +27,13 @@ def run_one(tag):
     if r2.returncode != 0:
         return (tag, False, f"iverilog compile failed: {r2.stderr}")
     r3 = subprocess.run(["vvp", sim_bin], capture_output=True, text=True)
-    os.remove(sim_bin)
+    if os.path.exists(sim_bin):
+        os.remove(sim_bin)
     if r3.returncode != 0 or "IVERILOG_PASS_256" not in r3.stdout:
         return (tag, False, f"vvp failed: {r3.stdout} {r3.stderr}")
     return (tag, True, "OK")
 
-with ProcessPoolExecutor(max_workers=16) as ex:
+with ProcessPoolExecutor(max_workers=4) as ex:
     results = list(ex.map(run_one, TAGS))
 
 fails = [r for r in results if not r[1]]

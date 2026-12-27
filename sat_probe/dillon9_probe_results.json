@@ -1,0 +1,74 @@
+{
+  "solver": "CaDiCaL (local build, run_local_bounded.sh 12G/4-core)",
+  "algebraic_ranks": {
+    "Dillon-2010": {
+      "deg_5_homog_rank": 0,
+      "deg_4_homog_rank": 3,
+      "deg_3_homog_rank": 6
+    },
+    "FIDES-96": {
+      "deg_5_homog_rank": 0,
+      "deg_4_homog_rank": 3,
+      "deg_3_homog_rank": 6
+    },
+    "GF64_X62": {
+      "deg_5_homog_rank": 6,
+      "deg_4_homog_rank": 6,
+      "deg_3_homog_rank": 6
+    },
+    "SC2000-6": {
+      "deg_5_homog_rank": 6,
+      "deg_4_homog_rank": 6,
+      "deg_3_homog_rank": 6
+    }
+  },
+  "algebraic_lower_bound_note": "For GF(2^6) X^62 (and affine-equivalent X^31, SC2000-6), homogeneous degree-5 rank is 6/6; since Layer-1 outputs have degree <=2 and Layer-2 outputs have degree <=4, every AD=3 circuit strictly requires R >= 6 Layer-3 AND gates (my certified [7,3,9] circuits use R=9). For Dillon-2010 and FIDES-96 (degree 4), homogeneous degree-4 rank is 3/6, so any AD=3 circuit requires Q+R >= 3 (trivially satisfied by [3,3,4]).",
+  "sanity_sat_pinned_dillon10_3_3_4": {
+    "status": "SAT",
+    "exit_code": 10,
+    "wall_sec": 0.014,
+    "nvars": 20490,
+    "nclauses": 73067,
+    "conflicts": 0,
+    "decisions": 0
+  },
+  "sanity_unsat_dillon_3_2_ad2": {
+    "status": "UNKNOWN",
+    "exit_code": 0,
+    "wall_sec": 15.003,
+    "nvars": 7937,
+    "nclauses": 28926,
+    "conflicts": 1194904,
+    "decisions": 1963818
+  },
+  "dillon9_ad3_bounded_probes": [
+    {
+      "status": "UNKNOWN",
+      "exit_code": 0,
+      "wall_sec": 25.005,
+      "nvars": 17824,
+      "nclauses": 63550,
+      "conflicts": 716619,
+      "decisions": 3775764,
+      "schedule": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "status": "UNKNOWN",
+      "exit_code": 0,
+      "wall_sec": 25.005,
+      "nvars": 17561,
+      "nclauses": 62640,
+      "conflicts": 848662,
+      "decisions": 4699985,
+      "schedule": [
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}
